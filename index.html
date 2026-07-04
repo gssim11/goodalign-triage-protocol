@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>통증별 필라테스 Advanced — 병원 의뢰 vs 필라테스 케어 Triage 프로토콜</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic",Roboto,"Helvetica Neue",Arial,sans-serif}
+  .node{position:relative}
+  .connector{width:2px;background:#94a3b8;margin:0 auto}
+  .tag{font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px;letter-spacing:.02em;vertical-align:middle}
+  .tag-fact{background:#dbeafe;color:#1d4ed8}
+  .tag-assume{background:#fef9c3;color:#a16207}
+  .tag-opinion{background:#f3e8ff;color:#7e22ce}
+  .zone-r{background:#fef2f2;border-color:#fecaca}
+  .zone-a{background:#fffbeb;border-color:#fde68a}
+  .zone-g{background:#ecfdf5;border-color:#a7f3d0}
+  @media print{
+    .no-print{display:none!important}
+    .region-panel{display:block!important;page-break-inside:avoid}
+    a{text-decoration:none;color:inherit}
+    body{background:#fff}
+  }
+  .flowbox{border-width:2px;border-radius:14px}
+  .arrow-down::after{content:"";display:block;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:9px solid #94a3b8;margin:0 auto}
+</style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+<!-- NAV -->
+<nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm no-print">
+  <div class="max-w-6xl mx-auto px-4 flex justify-between items-center h-16">
+    <div class="flex items-center gap-2">
+      <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-teal-600 text-white font-bold">GA</span>
+      <span class="font-bold text-base sm:text-lg text-slate-900">굿얼라인<span class="text-teal-600">재활필라테스</span> · Triage</span>
+    </div>
+    <div class="hidden md:flex gap-6 text-sm font-medium text-slate-500">
+      <a href="#master" class="hover:text-teal-600">전신 흐름도</a>
+      <a href="#stop" class="hover:text-teal-600">STOP 신호</a>
+      <a href="#mindmap" class="hover:text-teal-600">분류 마인드맵</a>
+      <a href="#regions" class="hover:text-teal-600">부위별</a>
+      <a href="#assess" class="hover:text-teal-600">동작평가</a>
+      <a href="#cases" class="hover:text-teal-600">추천동작</a>
+      <a href="#appendix" class="hover:text-teal-600">부록</a>
+      <a href="#refs" class="hover:text-teal-600">근거</a>
+    </div>
+    <button onclick="window.print()" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-800 text-white hover:bg-slate-700">인쇄 / PDF</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="max-w-6xl mx-auto px-4 pt-10 pb-6">
+  <p class="text-teal-600 font-semibold tracking-wide text-sm">ADVANCED COURSE · 통증별 필라테스</p>
+  <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 leading-tight">병원으로 가야 할 환자 vs 필라테스 케어 클라이언트<br class="hidden sm:block"> — 안전 선별(Triage) 프로토콜</h1>
+  <p class="mt-4 text-slate-600 max-w-3xl leading-relaxed">
+    필라테스 강사가 통증을 호소하는 회원을 만났을 때, <b>운동을 진행할지 · 조건부로 진행할지 · 즉시 멈추고 병원으로 의뢰할지</b>를 판단하기 위한 임상추론 도구입니다.
+    전신 공통 흐름도, 운동 중 즉시 중단(STOP) 신호, 분류 마인드맵, 그리고 6개 관절 부위별 흐름도로 구성됩니다.
+  </p>
+  <div class="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+    <b>범위 고지 [권고]</b> — 본 프로토콜은 <u>진단 도구가 아니라 안전 선별·의뢰 판단 보조 도구</u>입니다. 필라테스 강사는 의료인이 아니며 확진·처방을 하지 않습니다.
+    "빨강" 신호는 <b>병리를 확진</b>하는 것이 아니라 <b>의학적 평가가 필요함</b>을 뜻합니다. 애매하면 항상 <b>운동 중단 후 의료 의뢰</b>가 원칙입니다(safety-net).
+  </div>
+</header>
+
+<!-- LEGEND: 신호등 -->
+<section class="max-w-6xl mx-auto px-4 py-6">
+  <div class="grid sm:grid-cols-3 gap-4">
+    <div class="flowbox zone-r p-4">
+      <div class="flex items-center gap-2"><span class="h-3 w-3 rounded-full bg-red-500"></span><b class="text-red-700">🔴 RED · 즉시 중단 → 병원</b></div>
+      <p class="text-sm text-slate-700 mt-2">중대 병리(응급 포함) 의심. <b>운동 중단, 하지 마세요.</b> 응급 상황은 119/응급실, 그 외는 신속 의료 의뢰.</p>
+    </div>
+    <div class="flowbox zone-a p-4">
+      <div class="flex items-center gap-2"><span class="h-3 w-3 rounded-full bg-amber-500"></span><b class="text-amber-700">🟡 AMBER · 주의 / 조건부</b></div>
+      <p class="text-sm text-slate-700 mt-2">확실치 않거나 위험요인 존재. <b>자극 동작 회피 + 저강도 + 모니터링</b>, 미해결 시 의료 상담 권유.</p>
+    </div>
+    <div class="flowbox zone-g p-4">
+      <div class="flex items-center gap-2"><span class="h-3 w-3 rounded-full bg-emerald-500"></span><b class="text-emerald-700">🟢 GREEN · 진행</b></div>
+      <p class="text-sm text-slate-700 mt-2">기계적/비특이적 통증 양상. <b>통증 과학 교육 + 점진적 노출</b>로 필라테스 케어 진행.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MASTER FLOWCHART ============ -->
+<section id="master" class="max-w-6xl mx-auto px-4 py-10">
+  <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">1 · 전신 공통 Triage 흐름도 (Broad Master Flow)</h2>
+  <p class="text-slate-600 mt-2 max-w-3xl">모든 부위 세션에 앞서 <b>세션 시작 전(인테이크)</b>과 <b>세션 중</b> 공통으로 적용합니다. IFOMPT(국제정형도수물리치료연맹, International Federation of Orthopaedic Manipulative Physical Therapists) 국제 프레임워크의 임상추론 원칙(단일 검사에 의존하지 말고 위험요인·병력·양상을 종합)을 따릅니다.</p>
+
+  <div class="mt-8 rounded-2xl border border-slate-200 bg-white p-5 sm:p-8">
+    <!-- Q1 -->
+    <div class="node flowbox border-slate-300 bg-slate-800 text-white p-4 text-center max-w-2xl mx-auto">
+      <p class="text-xs uppercase tracking-wider text-slate-300">STEP 1 · 응급 선별</p>
+      <p class="font-bold mt-1">지금 <u>응급/전신</u> 위험 신호가 있는가?</p>
+      <p class="text-xs text-slate-300 mt-1">흉통·호흡곤란 · 실신 · 갑작스런 대소변장애/안장부 감각소실 · 진행성 마비 · 최근 큰 외상 · 한쪽 종아리 부종+열감 · 박동성 복부 종괴</p>
+    </div>
+    <div class="connector h-6"></div><div class="arrow-down"></div>
+
+    <div class="grid md:grid-cols-3 gap-4 mt-4">
+      <!-- YES emergency -->
+      <div class="flowbox zone-r p-4">
+        <p class="font-bold text-red-700">YES → 🔴 응급 의뢰</p>
+        <ul class="text-sm text-slate-700 mt-2 space-y-1 list-disc pl-4">
+          <li>운동 즉시 중단, 안정</li>
+          <li>흉통/호흡곤란/실신/의식저하 → <b>119·응급실</b></li>
+          <li>말총증후군 의심(안장마취·대소변장애·양측 하지증상) → <b>당일 응급 MRI(자기공명영상, Magnetic Resonance Imaging) 대상</b></li>
+          <li>보호자·의료기관 연계, 기록</li>
+        </ul>
+      </div>
+      <!-- NO -> Step2 -->
+      <div class="md:col-span-2 flowbox border-slate-300 bg-white p-4">
+        <p class="font-bold text-slate-700">NO → STEP 2 · 중대 병리 위험요인 스크린</p>
+        <p class="text-sm text-slate-600 mt-1">아래 4대 범주 + 혈관 신호를 병력으로 확인. <b>단독 항목보다 군집(cluster)과 맥락</b>을 본다.</p>
+        <div class="grid sm:grid-cols-2 gap-2 mt-3 text-sm">
+          <div class="rounded-lg bg-red-50 border border-red-100 p-2"><b>암/전이</b> — 암 과거력, 원인불명 체중감소, 휴식·야간통, 50세↑ 첫 발생</div>
+          <div class="rounded-lg bg-red-50 border border-red-100 p-2"><b>감염</b> — 발열/오한, 최근 감염·시술, 면역저하, 정맥주사 약물</div>
+          <div class="rounded-lg bg-red-50 border border-red-100 p-2"><b>골절</b> — 외상, 골다공증, 장기 스테로이드, 고령</div>
+          <div class="rounded-lg bg-red-50 border border-red-100 p-2"><b>신경학적</b> — 진행성 근력저하/감각소실, 반사이상, 보행·손기민성 저하</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="connector h-6"></div><div class="arrow-down"></div>
+    <!-- Step3 outputs -->
+    <div class="node flowbox border-slate-300 bg-slate-800 text-white p-4 text-center max-w-2xl mx-auto mt-4">
+      <p class="text-xs uppercase tracking-wider text-slate-300">STEP 3 · 판정</p>
+      <p class="font-bold mt-1">위험요인 · 통증 양상 · 심리사회 요인을 종합</p>
+    </div>
+    <div class="connector h-6"></div><div class="arrow-down"></div>
+    <div class="grid md:grid-cols-3 gap-4 mt-4">
+      <div class="flowbox zone-r p-4">
+        <p class="font-bold text-red-700">🔴 RED</p>
+        <p class="text-sm text-slate-700 mt-1">중대 병리 신호(+). <b>운동 보류 → 의료 의뢰.</b> 확진 전까지 자극 부하 금지.</p>
+      </div>
+      <div class="flowbox zone-a p-4">
+        <p class="font-bold text-amber-700">🟡 AMBER</p>
+        <p class="text-sm text-slate-700 mt-1">불명확/위험요인 존재하나 안정적. <b>저강도·통증범위 내·모니터링</b>. 4~6주 미개선 또는 악화 시 의료 상담.</p>
+      </div>
+      <div class="flowbox zone-g p-4">
+        <p class="font-bold text-emerald-700">🟢 GREEN</p>
+        <p class="text-sm text-slate-700 mt-1">비특이적/기계적. <b>안심·교육 + 점진적 노출</b>로 필라테스 케어 진행.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="text-xs text-slate-500 mt-3">
+    근거 요지: 대부분의 red flag는 <b>단독 진단정확도가 낮다</b>. 병력·위험요인·경과를 종합하는 임상추론 경로로 사용해야 하며, 특히 "암 과거력"과 "강한 임상적 의심"이 상대적으로 유용한 지표로 보고됨(Verhagen 2017; Finucane 2020).
+  </p>
+</section>
+
+<!-- ============ STOP SIGNS ============ -->
+<section id="stop" class="bg-slate-900 text-slate-100 py-12">
+  <div class="max-w-6xl mx-auto px-4">
+    <h2 class="text-2xl sm:text-3xl font-bold text-white">2 · 운동 <span class="text-red-400">중</span> 즉시 STOP & 의뢰 신호 (Universal Stop Rules)</h2>
+    <p class="text-slate-300 mt-2 max-w-3xl">필라테스 세션 진행 도중 아래 신호가 <b>새로 나타나거나 악화</b>되면, 동작을 멈추고 관찰 → 필요 시 의료·응급 의뢰합니다. 강사가 반드시 암기해야 하는 항목입니다. <span class="tag tag-opinion">[권고]</span></p>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-8">
+      <div class="rounded-xl bg-slate-800 border border-red-500/40 p-4">
+        <p class="font-bold text-red-300">① 심·폐 신호</p>
+        <p class="text-sm text-slate-300 mt-1">흉통·가슴압박감, 숨참, 식은땀, 좌측 팔/턱 방사통, 심한 두근거림 → <b>119</b></p>
+      </div>
+      <div class="rounded-xl bg-slate-800 border border-red-500/40 p-4">
+        <p class="font-bold text-red-300">② 뇌·혈관 신호 · 5D3N</p>
+        <p class="text-sm text-slate-300 mt-1">어지럼(Dizziness)·복시(Diplopia)·구음장애(Dysarthria)·연하곤란(Dysphagia)·실신성 낙상(Drop attacks) + 구역(Nausea)·감각이상(Numbness)·눈떨림(Nystagmus). 특히 목 돌리기/폄 중 유발 시 → <b>중단·응급</b></p>
+      </div>
+      <div class="rounded-xl bg-slate-800 border border-red-500/40 p-4">
+        <p class="font-bold text-red-300">③ 척수·말총 신호</p>
+        <p class="text-sm text-slate-300 mt-1">갑작스런 대소변 장애, 안장부 저림, 양측 하지 저림/위약 → <b>응급 MRI 대상</b></p>
+      </div>
+      <div class="rounded-xl bg-slate-800 border border-amber-400/40 p-4">
+        <p class="font-bold text-amber-300">④ 진행성 신경 증상</p>
+        <p class="text-sm text-slate-300 mt-1">동작 중 저림·위약이 <b>확산</b>되거나 무릎/팔꿈치 아래로 방사 + 신경학적 이상 → 중단·의뢰</p>
+      </div>
+      <div class="rounded-xl bg-slate-800 border border-amber-400/40 p-4">
+        <p class="font-bold text-amber-300">⑤ 통증의 질적 변화</p>
+        <p class="text-sm text-slate-300 mt-1">움직임과 무관한 통증, 쉬어도 안 가라앉는 극심한 통증, 급격히 악화 → 중단·재평가</p>
+      </div>
+      <div class="rounded-xl bg-slate-800 border border-amber-400/40 p-4">
+        <p class="font-bold text-amber-300">⑥ 자율신경·전신</p>
+        <p class="text-sm text-slate-300 mt-1">창백·오심·실신감, 갑작스런 심한 발한, 한쪽 종아리 부종·열감·압통(DVT(깊은정맥혈전증, Deep Vein Thrombosis)) → 중단·의뢰</p>
+      </div>
+    </div>
+    <div class="mt-6 rounded-xl bg-emerald-900/30 border border-emerald-500/40 p-4 text-sm">
+      <b class="text-emerald-300">정상 반응(계속 진행 가능)</b> — 운동 중 근육의 뻐근함, 일시적 피로감, 익숙한 부위의 경미하고 곧 회복되는 불편감(통증 NRS(숫자통증등급, Numeric Rating Scale) ≤3, 24시간 내 회복)은 대체로 안전 범위로 본다. 단, 회원이 불안해하면 강도를 낮춘다.
+    </div>
+  </div>
+</section>
+
+<!-- ============ MINDMAP ============ -->
+<section id="mindmap" class="max-w-6xl mx-auto px-4 py-12">
+  <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">3 · 분류 마인드맵 — 누구를 병원으로, 누구를 케어로</h2>
+  <p class="text-slate-600 mt-2 max-w-3xl">두 축으로 나눕니다. ① <b>안전 축</b>(중대 병리 위험) → 3-Zone 분류. ② <b>통증 기전 축</b>(침해성/신경병증성/통증조절부전) → 케어 전략.</p>
+
+  <!-- Mind map center + branches -->
+  <div class="mt-8 grid lg:grid-cols-[1fr_auto_1fr] gap-4 items-stretch">
+    <!-- left branches -->
+    <div class="space-y-4">
+      <div class="flowbox zone-r p-4">
+        <p class="font-bold text-red-700">🔴 즉시 의뢰 그룹</p>
+        <p class="text-xs text-slate-600 mt-1">"필라테스로 해결할 대상이 아님 — 먼저 의학적 확인"</p>
+        <ul class="text-sm text-slate-700 mt-2 space-y-1 list-disc pl-4">
+          <li>전신·응급 신호(흉통, 실신, DVT, AAA(배대동맥류, Abdominal Aortic Aneurysm))</li>
+          <li>진행성 신경학적 결손 / 말총·척수 신호</li>
+          <li>암·감염·골절 위험요인 군집</li>
+          <li>설명되지 않는 야간통·체중감소·발열</li>
+        </ul>
+      </div>
+      <div class="flowbox zone-a p-4">
+        <p class="font-bold text-amber-700">🟡 조건부 / 의료 상담 병행</p>
+        <ul class="text-sm text-slate-700 mt-2 space-y-1 list-disc pl-4">
+          <li>위험요인 있으나 안정적 · 불명확</li>
+          <li>심리사회 Yellow flags(공포회피·재앙화)</li>
+          <li>4~6주 이상 미개선 / 반복 재발</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- center -->
+    <div class="flex items-center justify-center">
+      <div class="flowbox border-teal-300 bg-teal-600 text-white p-6 text-center max-w-[220px]">
+        <p class="text-xs uppercase tracking-widest text-teal-100">CENTER</p>
+        <p class="text-lg font-extrabold mt-1">통증을 호소하는<br>클라이언트</p>
+        <p class="text-xs text-teal-100 mt-2">먼저 안전 축 → 그다음 기전 축</p>
+      </div>
+    </div>
+
+    <!-- right branches -->
+    <div class="space-y-4">
+      <div class="flowbox zone-g p-4">
+        <p class="font-bold text-emerald-700">🟢 필라테스 케어 그룹</p>
+        <p class="text-xs text-slate-600 mt-1">비특이적·기계적 통증 → 근거 기반 운동</p>
+        <ul class="text-sm text-slate-700 mt-2 space-y-1 list-disc pl-4">
+          <li>움직임과 통증 관계가 일관·기계적</li>
+          <li>중대 병리 신호(−)</li>
+          <li>통증 과학 교육 + 점진적 노출 대상</li>
+        </ul>
+      </div>
+      <div class="flowbox border-slate-200 bg-white p-4">
+        <p class="font-bold text-slate-700">통증 기전 축(케어 전략)</p>
+        <ul class="text-sm text-slate-700 mt-2 space-y-2">
+          <li><b class="text-slate-800">침해성</b> — 조직치유 단계별 부하조절·순환</li>
+          <li><b class="text-slate-800">신경병증성</b> — 신경가동술·공간확보, 방사증상 모니터</li>
+          <li><b class="text-slate-800">통증조절부전(중추성)</b> — 탈민감화·EIH(운동유발성통증감소, Exercise-Induced Hypoalgesia)·심리지지</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <p class="text-xs text-slate-500 mt-3">기전 분류는 Sluka(2016)·IASP(국제통증연구학회, International Association for the Study of Pain) nociplastic 기준을 따름. 케어 전략은 협회 「재활 필라테스를 위한 통증 과학」 원고와 정합.</p>
+</section>
+
+<!-- ============ REGIONS ============ -->
+<section id="regions" class="max-w-6xl mx-auto px-4 py-10">
+  <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">4 · 부위별 Triage 흐름도 (6개 세션)</h2>
+  <p class="text-slate-600 mt-2 max-w-3xl">각 세션의 부위별 red flag와 <b>동작 카테고리(세팅·안정성·가동성·강화·기능적)별 주의사항</b>을 제시합니다. 탭을 눌러 이동하세요.</p>
+  <p class="mt-2 text-sm"><a href="#assess" class="inline-flex items-center gap-1 rounded-full bg-teal-50 border border-teal-200 text-teal-700 px-3 py-1 font-medium hover:bg-teal-100">🔎 각 부위의 시진·촉진·특수검사(정확도 포함)는 5장 「동작 기반 평가」 표에서 →</a></p>
+
+  <!-- tabs -->
+  <div class="flex flex-wrap gap-2 mt-6 no-print">
+    <button class="regbtn px-3 py-2 rounded-lg text-sm font-semibold bg-teal-600 text-white" data-r="r1">① 허리-골반</button>
+    <button class="regbtn px-3 py-2 rounded-lg text-sm font-semibold bg-white border border-slate-200 text-slate-600" data-r="r2">② 골반-엉덩관절</button>
+    <button class="regbtn px-3 py-2 rounded-lg text-sm font-semibold bg-white border border-slate-200 text-slate-600" data-r="r3">③ 어깨-등</button>
+    <button class="regbtn px-3 py-2 rounded-lg text-sm font-semibold bg-white border border-slate-200 text-slate-600" data-r="r4">④ 엉덩관절-무릎</button>
+    <button class="regbtn px-3 py-2 rounded-lg text-sm font-semibold bg-white border border-slate-200 text-slate-600" data-r="r5">⑤ 목-어깨</button>
+    <button class="regbtn px-3 py-2 rounded-lg text-sm font-semibold bg-white border border-slate-200 text-slate-600" data-r="r6">⑥ 무릎-발목</button>
+  </div>
+
+  <!-- R1 -->
+  <div id="r1" class="region-panel mt-6">
+    <div class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7">
+      <h3 class="text-xl font-bold text-slate-900">① 허리 – 골반 (Lumbo-Pelvic)</h3>
+      <p class="text-sm text-slate-600 mt-1">가장 red flag 밀도가 높은 부위. 말총증후군·골절·암·감염·복부대동맥류를 우선 배제.</p>
+      <div class="grid md:grid-cols-3 gap-4 mt-5">
+        <div class="flowbox zone-r p-4">
+          <p class="font-bold text-red-700">🔴 병원 의뢰</p>
+          <ul class="text-sm text-slate-700 mt-2 space-y-1 list-disc pl-4">
+            <li><b>말총증후군</b>: 안장부 감각소실, 대소변 장애, 양측 하지 증상 → 당일 응급</li>
+            <li><b>골절</b>: 외상/골다공증/스테로이드+국소 압통</li>
+            <li><b>암·감염</b>: 야간통·체중감소·발열, 암 과거력</li>
+            <li><b>AAA</b>: 박동성 복부 종괴, 실신, 60세↑ 흡연력</li>
+            <li>진행성 하지 위약/발처짐</li>
+          </ul>
+        </div>
+        <div class="flowbox zone-a p-4">
+          <p class="font-bold text-amber-700">🟡 주의 / 조건부</p>
+          <ul class="text-sm text-slate-700 mt-2 space-y-1 list-disc pl-4">
+            <li>다리로 내려가는 방사통(신경뿌리) — 신경 모니터, 하지 확산 시 중단</li>
+            <li>염증성 요통 의심(아침 강직&gt;30분, 야간 후반부 통증, 40세 이전) → 류마티스 상담</li>
+            <li>고령 협착 양상(보행 시 하지증상, 굽힘서 완화)</li>
+          </ul>
+        </div>
+        <div class="flowbox zone-g p-4">
+          <p class="font-bold text-emerald-700">🟢 필라테스 케어</p>
+          <ul class="text-sm text-slate-700 mt-2 space-y-1 list-disc pl-4">
+            <li>비특이적 기계적 요통(신호 −)</li>
+            <li>동작 방향에 따라 재현·완화되는 일관된 통증</li>
+            <li>교육 + 점진적 노출 + 코어 재학습</li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-5 rounded-xl bg-slate-50 border border-slate-200 p-4">
+        <p class="font-semibold text-slate-800 text-sm">동작 카테고리별 주의 <span class="tag tag-opinion">[권고]</span></p>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-2 mt-2 text-xs">
+          <div class="bg-white border rounded-lg p-2"><b>세팅</b><br>중립 골반·호흡 먼저. 통증 재현 자세 회피</div>
+          <div class="bg-white border rounded-lg p-2"><b>안정성</b><br>저부하 등척성부터. 숨참기 금지</div>
+          <div class="bg-white border rounded-lg p-2"><b>가동성</b><br>급성기 반복 말단 굽힘·부하 돌림 주의</div>
+          <div class="bg-white border rounded-lg p-2"><b>강화</b><br>협착 의심 시 과다폄 부하 주의</div>
+          <div class="bg-white border rounded-lg p-2"><b>기능적</b><br>방사증상 확산 없는 범위에서 점진</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- R2 -->
+  <div id="r2" class="region-panel mt-6 hidden">
+    <div class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7">
+      <h3 class="text-xl font-bold text-slate-900">② 골반 – 엉덩관절 (Pelvis-Hip)</h3>
+      <p class="text-sm text-slate-600 mt-1">고관절 통증은 무릎·샅·복부 내장 질환과 감별이 필요.</p>
+      <div class="grid md:grid-cols-3 gap-4 mt-5">
+        <div class="flowbox zone-r p-4">
+          <p class="font-bold text-red-700">🔴 병원 의뢰</p>
+          <ul class="text-sm text-slate-700 mt-2 space-y-1 list-disc pl-4">
+            <li><b>고관절/치골 골절·스트레스 골절</b>: 외상·골다공증, 체중지지 불가</li>
+            <li><b>넙다리뼈머리 무혈성괴사(AVN)</b>: 스테로이드·음주력, 심한 샅통</li>
+            <li><b>감염성 고관절염</b>: 발열+안정 시에도 심한 통증</li>
+            <li><b>복부·골반 내장</b>: 충수염, 샅 탈장 감돈, 부인과 급성</li>
+          </ul>
+        </div>
+        <div class="flowbox zone-a p-4">
+          <p class="font-bold text-amber-700">🟡 주의 / 조건부</p>
+          <ul class="text-sm text-slate-700 mt-2 space-y-1 list-disc pl-4">
+            <li>딸깍/걸림(labral·FAI(넙다리절구충돌, Femoroacetabular Impingement) 의심) → 통증성 충돌자세 회피</li>
+            <li>샅 통증 지속, 야간 악화 → 의료 상담</li>
+            <li>엉치엉덩관절 염증성 의심 시 류마티스 상담</li>
+          </ul>
+        </div>
+        <div class="flowbox zone-g p-4">
+          <p class="font-bold text-emerald-700">🟢 필라테스 케어</p>
+          <ul class="text-sm text-slate-700 mt-2 space-y-1 list-disc pl-4">
+            <li>볼기근 약화·운동조절 문제 양상</li>
+            <li>기계적 샅/외측 통증(신호 −)</li>
+            <li>고관절 분리·볼기근 활성 재학습</li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-5 rounded-xl bg-slate-50 border border-slate-200 p-4">
+        <p class="font-semibold text-slate-800 text-sm">동작 카테고리별 주의 <span class="tag tag-opinion">[권고]</span></p>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-2 mt-2 text-xs">
+          <div class="bg-white border rounded-lg p-2"><b>세팅</b><br>통증 없는 ROM(관절가동범위, Range of Motion) 확인 후 시작</div>
+          <div class="bg-white border rounded-lg p-2"><b>안정성</b><br>볼기근 등척성, 골반 중립</div>
+          <div class="bg-white border rounded-lg p-2"><b>가동성</b><br>깊은 굽힘+안쪽돌리기(FADIR(굽힘-모음-안쪽돌림, Flexion Adduction Internal Rotation)) 자극 주의</div>
+          <div class="bg-white border rounded-lg p-2"><b>강화</b><br>부하 가쪽돌리기·편측 지지 점진</div>
+          <div class="bg-white border rounded-lg p-2"><b>기능적</b><br>스쿼트 깊이는 무통 범위</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- R3 -->
+  <div id="r3" class="region-panel mt-6 hidden">
+    <div class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7">
+      <h3 class="text-xl font-bold text-slate-900">③ 어깨 – 등 (Shoulder-Thoracic)</h3>
+      <p class="text-sm text-slate-600 mt-1">어깨·가슴 통증은 <b>내장·심폐 연관통</b> 비중이 높음. 등뼈부는 요·목뼈보다 red flag 빈도가 높다고 보고됨.</p>
+      <div class="grid md:grid-cols-3 gap-4 mt-5">
+        <div class="flowbox zone-r p-4">
+          <p class="font-bold text-red-700">🔴 병원 의뢰</p>
+          <ul class="text-sm text-slate-700 mt-2 space-y-1 list-disc pl-4">
+            <li><b>심장</b>: 좌측 어깨/턱 방사통+흉통+호흡곤란 → 응급</li>
+            <li><b>폐(Pancoast/흉막)</b>: 지속 기침, 야간통, 체중감소, 흡연력</li>
+            <li><b>내장 연관통</b>: 담낭(우측 어깨), 비장(좌측), 복부 동반증상</li>
+            <li>급성 외상성 탈구·골절, 발열(감염)</li>
+          </ul>
+        </div>
+        <div class="flowbox zone-a p-4">
+          <p class="font-bold text-amber-700">🟡 주의 / 조건부</p>
+          <ul class="text-sm text-slate-700 mt-2 space-y-1 list-disc pl-4">
+            <li>기계적 양상과 맞지 않는 어깨통(움직임 무관) → 의료 상담</li>
+            <li>진행성 야간통 + 전신 피로</li>
+            <li>외상 후 위약 지속(돌림근띠 완전파열 의심)</li>
+          </ul>
+        </div>
+        <div class="flowbox zone-g p-4">
+          <p class="font-bold text-emerald-700">🟢 필라테스 케어</p>
+          <ul class="text-sm text-slate-700 mt-2 space-y-1 list-disc pl-4">
+            <li>충돌·힘줄병증 등 기계적 어깨통(신호 −)</li>
+            <li>등뼈 가동성·견갑 조절 문제</li>
+            <li>견갑 세팅·점진적 부하</li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-5 rounded-xl bg-slate-50 border border-slate-200 p-4">
+        <p class="font-semibold text-slate-800 text-sm">동작 카테고리별 주의 <span class="tag tag-opinion">[권고]</span></p>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-2 mt-2 text-xs">
+          <div class="bg-white border rounded-lg p-2"><b>세팅</b><br>견갑·가슴우리 정렬, 호흡</div>
+          <div class="bg-white border rounded-lg p-2"><b>안정성</b><br>낮은 각도 등척성부터</div>
+          <div class="bg-white border rounded-lg p-2"><b>가동성</b><br>야간통 미해결 시 과도 오버헤드 보류</div>
+          <div class="bg-white border rounded-lg p-2"><b>강화</b><br>통증호 회피, 부하 점진</div>
+          <div class="bg-white border rounded-lg p-2"><b>기능적</b><br>지지면 활용해 부하 통제</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- R4 -->
+  <div id="r4" class="region-panel mt-6 hidden">
+    <div class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7">
+      <h3 class="text-xl font-bold text-slate-900">④ 엉덩관절 – 무릎 (Hip-Knee)</h3>
+      <p class="text-sm text-slate-600 mt-1">고관절 병변이 <b>무릎 통증</b>으로 나타날 수 있음(연관통). 하지 혈관·감염 신호 주의.</p>
+      <div class="grid md:grid-cols-3 gap-4 mt-5">
+        <div class="flowbox zone-r p-4">
+          <p class="font-bold text-red-700">🔴 병원 의뢰</p>
+          <ul class="text-sm text-slate-700 mt-2 space-y-1 list-disc pl-4">
+            <li><b>DVT</b>: 한쪽 종아리 부종·열감·압통, 최근 부동·수술·암</li>
+            <li><b>감염성 관절염</b>: 발열+심한 관절 부종·발적, 안정 시 통증</li>
+            <li><b>골절</b>(Ottawa Knee: 55세↑, 무릎뼈 압통, 체중지지 4보 불가 등)</li>
+            <li>고관절 연관통(소아·청소년 무릎통 → 고관절 병변 배제)</li>
+            <li>관절 주위 종양 의심(야간통·종괴)</li>
+          </ul>
+        </div>
+        <div class="flowbox zone-a p-4">
+          <p class="font-bold text-amber-700">🟡 주의 / 조건부</p>
+          <ul class="text-sm text-slate-700 mt-2 space-y-1 list-disc pl-4">
+            <li>급성 잠김(locking)·큰 관절삼출 → 의료 평가</li>
+            <li>불안정성(giving way) 반복 → 정형 상담</li>
+            <li>급성 외상 후 부하 시 통증</li>
+          </ul>
+        </div>
+        <div class="flowbox zone-g p-4">
+          <p class="font-bold text-emerald-700">🟢 필라테스 케어</p>
+          <ul class="text-sm text-slate-700 mt-2 space-y-1 list-disc pl-4">
+            <li>무릎넙다리 통증·힘줄병증 등 기계적(신호 −)</li>
+            <li>정렬·볼기근·넙다리네갈래근 조절 문제</li>
+            <li>무통 범위 점진적 부하</li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-5 rounded-xl bg-slate-50 border border-slate-200 p-4">
+        <p class="font-semibold text-slate-800 text-sm">동작 카테고리별 주의 <span class="tag tag-opinion">[권고]</span></p>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-2 mt-2 text-xs">
+          <div class="bg-white border rounded-lg p-2"><b>세팅</b><br>정렬·부종 확인</div>
+          <div class="bg-white border rounded-lg p-2"><b>안정성</b><br>등척성 넙다리네갈래근부터</div>
+          <div class="bg-white border rounded-lg p-2"><b>가동성</b><br>관절삼출 시 깊은 굽힘 주의</div>
+          <div class="bg-white border rounded-lg p-2"><b>강화</b><br>부하 돌림·피벗 통제</div>
+          <div class="bg-white border rounded-lg p-2"><b>기능적</b><br>깊은 스쿼트는 무통 범위</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- R5 -->
+  <div id="r5" class="region-panel mt-6 hidden">
+    <div class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7">
+      <h3 class="text-xl font-bold text-slate-900">⑤ 목 – 어깨 (Neck-Shoulder)</h3>
+      <p class="text-sm text-slate-600 mt-1">목뼈는 <b>척수증·목동맥 기능이상(CAD(목동맥기능이상, Cervical Arterial Dysfunction))·위쪽 목뼈 불안정</b>을 반드시 선별. IFOMPT 프레임워크를 적용.</p>
+      <div class="grid md:grid-cols-3 gap-4 mt-5">
+        <div class="flowbox zone-r p-4">
+          <p class="font-bold text-red-700">🔴 병원 의뢰</p>
+          <ul class="text-sm text-slate-700 mt-2 space-y-1 list-disc pl-4">
+            <li><b>목척수증</b>: 손 기민성 저하, 보행 불안정, 양측 증상, 반사항진</li>
+            <li><b>목동맥 기능이상(5D3N)</b>: 어지럼·복시·구음/연하장애·낙상감, 심한 이질적 두통·목통증</li>
+            <li><b>위쪽 목뼈 불안정</b>: 류마티스관절염·다운증후군·외상력</li>
+            <li>암·감염 위험요인, 진행성 신경학적 결손</li>
+          </ul>
+        </div>
+        <div class="flowbox zone-a p-4">
+          <p class="font-bold text-amber-700">🟡 주의 / 조건부</p>
+          <ul class="text-sm text-slate-700 mt-2 space-y-1 list-disc pl-4">
+            <li>팔로 내려가는 방사통(신경뿌리) → 신경 모니터</li>
+            <li>돌림/폄 시 어지럼 유발 → 해당 동작 중단·상담</li>
+            <li>두통 동반 지속 목통증</li>
+          </ul>
+        </div>
+        <div class="flowbox zone-g p-4">
+          <p class="font-bold text-emerald-700">🟢 필라테스 케어</p>
+          <ul class="text-sm text-slate-700 mt-2 space-y-1 list-disc pl-4">
+            <li>기계적 목통증·자세성(신호 −)</li>
+            <li>깊은 굽힘근·견갑 조절 문제</li>
+            <li>중립 정렬·저부하 재학습</li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-5 rounded-xl bg-slate-50 border border-slate-200 p-4">
+        <p class="font-semibold text-slate-800 text-sm">동작 카테고리별 주의 <span class="tag tag-opinion">[권고]</span></p>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-2 mt-2 text-xs">
+          <div class="bg-white border rounded-lg p-2"><b>세팅</b><br>중립 목뼈·턱 당김, 호흡</div>
+          <div class="bg-white border rounded-lg p-2"><b>안정성</b><br>깊은굽힘근 저부하 등척성</div>
+          <div class="bg-white border rounded-lg p-2"><b>가동성</b><br>말단 돌림·폄 지속자세 주의</div>
+          <div class="bg-white border rounded-lg p-2"><b>강화</b><br>지속 오버헤드 부하 주의</div>
+          <div class="bg-white border rounded-lg p-2"><b>기능적</b><br>탄도성(빠른) 목동작 회피</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- R6 -->
+  <div id="r6" class="region-panel mt-6 hidden">
+    <div class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7">
+      <h3 class="text-xl font-bold text-slate-900">⑥ 무릎 – 발목 (Knee-Ankle)</h3>
+      <p class="text-sm text-slate-600 mt-1">하지 원위부는 <b>혈관(DVT)·구획증후군·힘줄파열·골절</b> 선별이 핵심.</p>
+      <div class="grid md:grid-cols-3 gap-4 mt-5">
+        <div class="flowbox zone-r p-4">
+          <p class="font-bold text-red-700">🔴 병원 의뢰</p>
+          <ul class="text-sm text-slate-700 mt-2 space-y-1 list-disc pl-4">
+            <li><b>DVT</b>: 한쪽 종아리 부종·열감·압통, 위험요인(+)</li>
+            <li><b>급성 구획증후군</b>: 부동에 비해 극심한 통증, 긴장성 부종 → 응급</li>
+            <li><b>발꿈치힘줄(발꿈치힘줄건) 완전파열</b>: "퍽" 소리, 발끝서기 불가, 톰슨검사 양성</li>
+            <li><b>발목 골절</b>(Ottawa Ankle: 외과/내과 후연 압통, 체중지지 불가)</li>
+            <li>감염(발열+발적·열감), 통풍 vs 감염 감별</li>
+          </ul>
+        </div>
+        <div class="flowbox zone-a p-4">
+          <p class="font-bold text-amber-700">🟡 주의 / 조건부</p>
+          <ul class="text-sm text-slate-700 mt-2 space-y-1 list-disc pl-4">
+            <li>급성 염좌 후 불안정·부하 통증 → 단계적 접근</li>
+            <li>반복 재발성 발목 불안정</li>
+            <li>지속 부종·야간통 → 의료 상담</li>
+          </ul>
+        </div>
+        <div class="flowbox zone-g p-4">
+          <p class="font-bold text-emerald-700">🟢 필라테스 케어</p>
+          <ul class="text-sm text-slate-700 mt-2 space-y-1 list-disc pl-4">
+            <li>아건성 힘줄병증·기계적 통증(신호 −)</li>
+            <li>발내재근·균형·정렬 문제</li>
+            <li>무통 범위 부하·고유수용 훈련</li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-5 rounded-xl bg-slate-50 border border-slate-200 p-4">
+        <p class="font-semibold text-slate-800 text-sm">동작 카테고리별 주의 <span class="tag tag-opinion">[권고]</span></p>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-2 mt-2 text-xs">
+          <div class="bg-white border rounded-lg p-2"><b>세팅</b><br>부종·정렬·발지지 확인</div>
+          <div class="bg-white border rounded-lg p-2"><b>안정성</b><br>발내재근 활성, 균형</div>
+          <div class="bg-white border rounded-lg p-2"><b>가동성</b><br>힘줄파열 의심 시 부하 저가쪽굽힘곡 금지</div>
+          <div class="bg-white border rounded-lg p-2"><b>강화</b><br>발뒤꿈치 들기(Calf Raise) 부하 점진</div>
+          <div class="bg-white border rounded-lg p-2"><b>기능적</b><br>급성 부하불능 시 체중지지 회피</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3-TIER 동작기반 평가 ============ -->
+<section id="assess" class="max-w-6xl mx-auto px-4 py-10">
+  <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">5 · 동작 기반 평가 (3-Tier) — 시진·촉진·특수검사</h2>
+  <p class="text-slate-600 mt-2 max-w-3xl">시진(관찰)·촉진·특정 동작 유발검사로 "어느 조직·방향인지"를 <b>유추</b>하고, 그 반응을 다시 RED/AMBER/GREEN에 매핑합니다. 이는 <b>진단이 아니라 스크리닝</b>입니다.</p>
+
+  <div class="mt-5 grid md:grid-cols-3 gap-3 text-sm">
+    <div class="rounded-xl border border-slate-200 bg-white p-3"><b>원칙 1 · 단일검사로 확진 불가</b><br>단독 특수검사는 정확도가 제한적 → <b>군집(cluster)</b>과 병력으로 해석(Hegedus 2012; Lädermann 2020).</div>
+    <div class="rounded-xl border border-slate-200 bg-white p-3"><b>원칙 2 · 안전 우선</b><br>고위험 유발검사(목동맥(VBI(척추바닥동맥부전, Vertebrobasilar Insufficiency))·위쪽 목뼈 불안정 stress)는 <b>강사 스코프에서 제외 → 의뢰</b>(Rushton 2014).</div>
+    <div class="rounded-xl border border-slate-200 bg-white p-3"><b>원칙 3 · 운동 반응이 최고의 검사</b><br>세션 중 동작에 대한 반응을 반복 관찰하는 것이 가장 안전·풍부한 정보. <span class="tag tag-opinion">[권고]</span></div>
+  </div>
+
+  <!-- Tier 1 -->
+  <div class="mt-8 rounded-2xl border border-emerald-200 bg-emerald-50/40 p-5">
+    <div class="flex items-center gap-2"><span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-600 text-white text-sm font-bold">1</span><h3 class="text-lg font-bold text-slate-900">Tier 1 · 시진(관찰) · 촉진 <span class="text-sm font-normal text-emerald-700">— 저위험, 항상 허용</span></h3></div>
+    <div class="grid sm:grid-cols-2 gap-4 mt-3 text-sm text-slate-700">
+      <div><b class="text-slate-800">시진(Inspection)</b>
+        <ul class="mt-1 space-y-1 list-disc pl-4">
+          <li>정렬·비대칭·변형, 부종·근위축</li>
+          <li>피부색·발적·멍·수술 흉터</li>
+          <li>안정 시 자세, 통증 회피 자세·보행</li>
+        </ul>
+      </div>
+      <div><b class="text-slate-800">촉진(Palpation)</b>
+        <ul class="mt-1 space-y-1 list-disc pl-4">
+          <li>국소 압통 위치·범위, 근긴장</li>
+          <li>열감·관절삼출(온도·부종)</li>
+          <li>박동성 종괴(복부)·비정상 종괴</li>
+        </ul>
+      </div>
+    </div>
+    <p class="mt-3 text-sm rounded-lg bg-white border border-red-100 p-3 text-slate-700"><b class="text-red-700">안전망 역할</b> — 시진·촉진 소견이 곧 red flag일 수 있다. 예: <b>한쪽 종아리 열감+부종+압통 = DVT 의심 → 🔴</b>, 관절 <b>발열+발적+삼출 = 감염 의심 → 🔴</b>, 박동성 복부 종괴 = AAA 의심 → 🔴.</p>
+  </div>
+
+  <!-- Tier 2 -->
+  <div class="mt-6 rounded-2xl border border-teal-200 bg-teal-50/40 p-5">
+    <div class="flex items-center gap-2"><span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-teal-600 text-white text-sm font-bold">2</span><h3 class="text-lg font-bold text-slate-900">Tier 2 · 능동 동작 · 기능 검사 <span class="text-sm font-normal text-teal-700">— 강사 핵심 영역</span></h3></div>
+    <p class="text-sm text-slate-600 mt-2">필라테스 동작 자체가 평가 도구다. 각 동작 카테고리에서 아래를 관찰하고 Zone에 매핑한다.</p>
+    <div class="overflow-x-auto mt-3">
+      <table class="w-full text-sm border-collapse">
+        <thead><tr class="bg-slate-100 text-slate-700">
+          <th class="border border-slate-200 p-2 text-left">동작 카테고리</th>
+          <th class="border border-slate-200 p-2 text-left">관찰 포인트</th>
+          <th class="border border-slate-200 p-2 text-left">유추 / Zone</th>
+        </tr></thead>
+        <tbody class="text-slate-700">
+          <tr><td class="border border-slate-200 p-2"><b>세팅</b></td><td class="border border-slate-200 p-2">중립 유지 가능? 통증 재현 자세, 숨참기</td><td class="border border-slate-200 p-2">자극 자세 회피 설정 / 🟢</td></tr>
+          <tr><td class="border border-slate-200 p-2"><b>안정성</b></td><td class="border border-slate-200 p-2">깊은근 활성 지연, 보상, 떨림</td><td class="border border-slate-200 p-2">운동조절 문제 → 재학습 / 🟢</td></tr>
+          <tr><td class="border border-slate-200 p-2"><b>가동성</b></td><td class="border border-slate-200 p-2">능동 ROM 제한, painful arc, 방향선호(재현/완화)</td><td class="border border-slate-200 p-2">일관·기계적 → 🟢 / 신경증상 확산 → 🟡</td></tr>
+          <tr><td class="border border-slate-200 p-2"><b>강화</b></td><td class="border border-slate-200 p-2">부하 시 통증·위약, apprehension</td><td class="border border-slate-200 p-2">부하 조절 / 위약 진행 시 🟡 의뢰</td></tr>
+          <tr><td class="border border-slate-200 p-2"><b>기능적</b></td><td class="border border-slate-200 p-2">giving-way, 잠김(locking), 피벗 통증</td><td class="border border-slate-200 p-2">불안정·기계적 잠김 → 🟡 정형 상담</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Tier 3 -->
+  <div class="mt-6 rounded-2xl border border-amber-200 bg-amber-50/40 p-5">
+    <div class="flex items-center gap-2"><span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-amber-500 text-white text-sm font-bold">3</span><h3 class="text-lg font-bold text-slate-900">Tier 3 · 부위별 특수검사 <span class="text-sm font-normal text-amber-700">— 제한적 적용</span></h3></div>
+    <p class="text-sm text-slate-600 mt-2">해석 규칙: <b>특이도 높은 검사가 양성 → 확진에 기여(rule in)</b>, <b>민감도 높은 검사가 음성 → 배제에 기여(rule out)</b>. 단독으로 병리를 확정·배제하지 않는다. 아래 정확도는 학술 문헌 보고치.</p>
+    <div class="overflow-x-auto mt-3">
+      <table class="w-full text-xs sm:text-sm border-collapse">
+        <thead><tr class="bg-slate-100 text-slate-700">
+          <th class="border border-slate-200 p-2 text-left">부위</th>
+          <th class="border border-slate-200 p-2 text-left">검사</th>
+          <th class="border border-slate-200 p-2 text-left">무엇을 시사</th>
+          <th class="border border-slate-200 p-2 text-left">정확도 (근거)</th>
+          <th class="border border-slate-200 p-2 text-left">해석 / Zone</th>
+        </tr></thead>
+        <tbody class="text-slate-700 align-top">
+          <tr><td class="border border-slate-200 p-2" rowspan="1"><b>허리-골반</b></td><td class="border border-slate-200 p-2">SLR(다리 곧게 들어올리기, Straight Leg Raise)(하지직거상)</td><td class="border border-slate-200 p-2">허리뼈 추간판탈출·신경뿌리</td><td class="border border-slate-200 p-2">민감도↑·특이도 낮음, 햄스트링 단축 시 위양성 (Scaia 2012)</td><td class="border border-slate-200 p-2">하지 방사·신경증상 재현/확산 → 🟡~🔴 / 국소 요통만 → 🟢</td></tr>
+          <tr><td class="border border-slate-200 p-2"><b>골반-고관절</b></td><td class="border border-slate-200 p-2">FADIR·AIMT(앞충돌검사, Anterior Impingement Test) / 안쪽돌리기 ROM</td><td class="border border-slate-200 p-2">FAI·고관절 내부병변</td><td class="border border-slate-200 p-2">FADIR 민감도 80%·특이도 ~25%(rule out); 중립 안쪽돌리기 특이도 94%·민감도 29%(rule in) (Pålsson 2020)</td><td class="border border-slate-200 p-2">충돌자세 통증 재현 → 해당 동작 회피 / 🟢 무통 범위</td></tr>
+          <tr><td class="border border-slate-200 p-2"><b>어깨-등</b></td><td class="border border-slate-200 p-2">Neer / Hawkins / painful arc / Jobe / drop arm</td><td class="border border-slate-200 p-2">봉우리밑 충돌·돌림근띠</td><td class="border border-slate-200 p-2">Neer 72/60, Hawkins 79/59, painful arc 53/76(민감도/특이도%); Jobe 민감도 최고 0.77, drop arm 특이도 최고 (Hegedus 2012; Lädermann 2020)</td><td class="border border-slate-200 p-2">단독 확진 불가·조합 해석 → 기계적이면 🟢 / 야간통·위약 지속 → 🟡</td></tr>
+          <tr><td class="border border-slate-200 p-2"><b>고관절-무릎</b></td><td class="border border-slate-200 p-2">Ottawa Knee / McMurray·관절선 압통 / Lachman·전방전위</td><td class="border border-slate-200 p-2">골절 / 반달연골 / ACL(앞십자인대, Anterior Cruciate Ligament)</td><td class="border border-slate-200 p-2">Ottawa Knee 민감도 100%(골절 배제) (Emparanza 2001); 관절선 압통 DOR 10.98·McMurray DOR 3.99 (Meserve 2008); Lachman 85/94·전방전위(만성) 92/91·pivot shift 특이도 98 (Benjaminse 2006)</td><td class="border border-slate-200 p-2">Ottawa 양성 → 🔴 골절 의뢰 / 불안정·잠김 → 🟡 / 기계적 → 🟢</td></tr>
+          <tr><td class="border border-slate-200 p-2"><b>목-어깨</b></td><td class="border border-slate-200 p-2">Spurling / 감각이상 문진<br><span class="text-red-600">✗ 목동맥(VBI)·위쪽 목뼈 불안정 stress</span></td><td class="border border-slate-200 p-2">목 신경뿌리병증 / (혈관·불안정=위험)</td><td class="border border-slate-200 p-2">Spurling 특이도 높음(rule in), 저림/감각이상 민감도 높음; 단독 LR(우도비, Likelihood Ratio)은 중등도 미만 (Sleijser-Koehorst 2020)</td><td class="border border-slate-200 p-2">Spurling 양성·비진행 → 🟡 신경 모니터 / <b>고위험 검사는 시행 금지 → 🔴 의뢰</b></td></tr>
+          <tr><td class="border border-slate-200 p-2"><b>무릎-발목</b></td><td class="border border-slate-200 p-2">Ottawa Ankle / Thompson(톰슨)</td><td class="border border-slate-200 p-2">발목·중족 골절 / 발꿈치힘줄 파열</td><td class="border border-slate-200 p-2">Ottawa Ankle 민감도 ~100%·음성우도비 0.08(골절 배제) (Bachmann 2003); Thompson은 임상 표준검사, 정확도 자료 제한</td><td class="border border-slate-200 p-2">Ottawa 양성/Thompson 양성 → 🔴 의뢰 / 음성·기계적 → 🟢</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-3 text-xs text-slate-500">주의 [권고]: 특수검사 음성이라고 중대 병리를 배제하지 말 것(민감도 한계). 검사 자체가 자극이 되므로 non-irritable 판단 후 시행하고, 소아·염증성·골다공증에서는 유발검사를 자제한다. 강사는 진단명을 확정하지 않고 "가설+운동 반응"으로만 활용한다.</p>
+  </div>
+</section>
+
+<!-- ============ YELLOW FLAGS + PRACTICE ============ -->
+<section class="max-w-6xl mx-auto px-4 py-10">
+  <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">6 · Yellow flags & 의뢰 실무</h2>
+  <div class="grid md:grid-cols-2 gap-4 mt-6">
+    <div class="flowbox zone-a p-5">
+      <p class="font-bold text-amber-700">🟡 Yellow flags (심리사회 위험요인)</p>
+      <p class="text-sm text-slate-700 mt-2">병원 의뢰 사유는 아니지만 <b>만성화 예측인자</b>. 케어 방식을 조정한다.</p>
+      <ul class="text-sm text-slate-700 mt-2 space-y-1 list-disc pl-4">
+        <li>움직임 공포(Kinesiophobia), 재앙화 사고</li>
+        <li>"고장났다"는 신념, 회피 행동</li>
+        <li>낮은 자기효능감, 우울·수면장애 동반</li>
+      </ul>
+      <p class="text-sm text-slate-700 mt-2"><b>대응</b>: 통증 과학 교육, 안전한 성공경험, 점진적 노출, 긍정 언어(노시보 회피).</p>
+    </div>
+    <div class="flowbox border-slate-200 bg-white p-5">
+      <p class="font-bold text-slate-800">의뢰 시 실무 체크리스트 <span class="tag tag-opinion">[권고]</span></p>
+      <ol class="text-sm text-slate-700 mt-2 space-y-1 list-decimal pl-4">
+        <li>동작 즉시 중단, 회원 안정·안심</li>
+        <li>응급(흉통·호흡곤란·의식·말총) → <b>119/응급실</b></li>
+        <li>비응급 red flag → 당일~수일 내 <b>병의원 진료</b> 안내</li>
+        <li>관찰 소견 <b>객관적 기록</b>(무엇을·언제·어떤 동작 중)</li>
+        <li>추정 진단명 언급 금지(불안 유발·월권)</li>
+        <li>회복·수술 후 복귀는 <b>의료진 소견 확인 후</b> 재개</li>
+      </ol>
+    </div>
+  </div>
+  <div class="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700">
+    <b>안전망(safety-netting) 원칙 [권고]</b> — Green으로 진행하더라도, 회원에게 "이런 신호(위 STOP 목록)가 새로 생기면 즉시 알리고 병원에 가라"고 <b>사전 안내</b>한다. 위험은 시간에 따라 변한다.
+  </div>
+</section>
+
+<!-- ============ 사례별 추천 동작 ============ -->
+<section id="cases" class="max-w-6xl mx-auto px-4 py-10">
+  <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">7 · 사례별 추천 필라테스 동작 (Unit System 기반)</h2>
+  <p class="text-slate-600 mt-2 max-w-3xl">아래는 <b>🟢 GREEN(비특이적·기계적, red flag 음성)</b> 사례에 한합니다. 협회 <b>Unit System</b> 동작 분류(척주: Articulation·Flexion·Extension·Rotation·Side + Co-contraction / Lower·Upper 체인)에 맞춰 대표 동작을 배치하고, "왜 효과적인가"를 학술 근거로 제시합니다.</p>
+  <div class="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-600">
+    출처 주기: 첨부 「Level 1·2 Unit system」 PDF는 <b>동작 분류 프레임(빈 템플릿)</b>을 제공합니다. 아래 개별 동작명은 그 프레임에 매핑한 <b>표준 필라테스 레퍼토리 예시</b>이며, 강도·횟수는 회원 반응에 맞춰 조정합니다.
+  </div>
+
+  <div class="mt-6 grid lg:grid-cols-2 gap-5">
+
+    <!-- Case 1 -->
+    <div class="rounded-2xl border border-slate-200 bg-white p-5">
+      <div class="flex items-center gap-2"><span class="h-6 w-6 rounded-md bg-teal-600 text-white text-xs font-bold grid place-items-center">1</span><h3 class="font-bold text-slate-900">허리–골반 · 비특이적 만성 요통</h3></div>
+      <p class="text-sm text-slate-600 mt-2"><b>사례</b>: 앉아 있으면 뻐근하고 아침에 뻣뻣, 특정 방향에서 재현·완화. 신경증상·야간통 없음.</p>
+      <table class="w-full text-xs sm:text-sm border-collapse mt-3">
+        <thead><tr class="bg-slate-100 text-slate-700"><th class="border border-slate-200 p-2 text-left">Unit System</th><th class="border border-slate-200 p-2 text-left">추천 동작</th><th class="border border-slate-200 p-2 text-left">목적</th></tr></thead>
+        <tbody class="text-slate-700">
+          <tr><td class="border border-slate-200 p-2">Spine·Articulation</td><td class="border border-slate-200 p-2">골반 말기(Pelvic Curl)</td><td class="border border-slate-200 p-2">분절 가동·척주 재감각</td></tr>
+          <tr><td class="border border-slate-200 p-2">Co-contraction</td><td class="border border-slate-200 p-2">데드버그(Dead Bug)</td><td class="border border-slate-200 p-2">깊은 안정근 재학습</td></tr>
+          <tr><td class="border border-slate-200 p-2">Spine·Rotation/Side(택1)</td><td class="border border-slate-200 p-2">옆으로 누워 돌리기(Side-lying Rotation)</td><td class="border border-slate-200 p-2">움직임 다양성 회복</td></tr>
+          <tr><td class="border border-slate-200 p-2">Lower·Hip-knee</td><td class="border border-slate-200 p-2">리포머 풋워크(Reformer Footwork)</td><td class="border border-slate-200 p-2">리듬 반복·EIH 유도</td></tr>
+        </tbody>
+      </table>
+      <p class="text-sm text-slate-700 mt-3 rounded-lg bg-teal-50 border border-teal-100 p-3"><b>왜 효과적</b> — 네트워크 메타분석에서 필라테스는 통상 재활 대비 요통을 유의하게 개선(SMD −1.52), 코어·안정화·운동조절 운동도 효과적(Li 2023). 안정근 재학습+분절 움직임이 통증 조절과 기능 향상에 기여. <a class="text-teal-700 underline" href="https://doi.org/10.3389/fpubh.2023.1155225" target="_blank">DOI</a></p>
+    </div>
+
+    <!-- Case 2 -->
+    <div class="rounded-2xl border border-slate-200 bg-white p-5">
+      <div class="flex items-center gap-2"><span class="h-6 w-6 rounded-md bg-teal-600 text-white text-xs font-bold grid place-items-center">2</span><h3 class="font-bold text-slate-900">골반–엉덩관절 · 외측/샅 기계적 통증</h3></div>
+      <p class="text-sm text-slate-600 mt-2"><b>사례</b>: 한 다리 지지·계단서 골반이 흔들리고 볼기근이 약함. 안정 시 통증·발열 없음.</p>
+      <table class="w-full text-xs sm:text-sm border-collapse mt-3">
+        <thead><tr class="bg-slate-100 text-slate-700"><th class="border border-slate-200 p-2 text-left">Unit System</th><th class="border border-slate-200 p-2 text-left">추천 동작</th><th class="border border-slate-200 p-2 text-left">목적</th></tr></thead>
+        <tbody class="text-slate-700">
+          <tr><td class="border border-slate-200 p-2">Lower·Lateral chain</td><td class="border border-slate-200 p-2">옆으로 누워 조개·엉덩관절 벌리기(Side-lying Clam·Hip Abduction)</td><td class="border border-slate-200 p-2">중간볼기근·가쪽돌림근 활성</td></tr>
+          <tr><td class="border border-slate-200 p-2">Co-contraction</td><td class="border border-slate-200 p-2">선 자세 엉덩관절 경첩(Standing Hip Hinge, 골반 중립)</td><td class="border border-slate-200 p-2">고관절 모음 조절</td></tr>
+          <tr><td class="border border-slate-200 p-2">Spine·Articulation</td><td class="border border-slate-200 p-2">중립 다리 들기(Neutral Bridge)</td><td class="border border-slate-200 p-2">골반-허리뼈 분리</td></tr>
+        </tbody>
+      </table>
+      <p class="text-sm text-slate-700 mt-3 rounded-lg bg-teal-50 border border-teal-100 p-3"><b>왜 효과적</b> — 만성 고관절통에서 <b>고관절 모음 감소를 목표로 한 움직임패턴 훈련+벌림근 강화</b> 후 통증·기능이 개선, 모음 감소가 기능 향상과 상관(Harris-Hayes 2018). <a class="text-teal-700 underline" href="https://doi.org/10.2519/jospt.2018.7810" target="_blank">DOI</a></p>
+    </div>
+
+    <!-- Case 3 -->
+    <div class="rounded-2xl border border-slate-200 bg-white p-5">
+      <div class="flex items-center gap-2"><span class="h-6 w-6 rounded-md bg-teal-600 text-white text-xs font-bold grid place-items-center">3</span><h3 class="font-bold text-slate-900">어깨–등 · 봉우리밑 충돌형 기계적 어깨통</h3></div>
+      <p class="text-sm text-slate-600 mt-2"><b>사례</b>: 팔 들 때 특정 구간 통증(painful arc), 라운드 숄더·등뼈 뻣뻣. 야간 안정통·위약 없음.</p>
+      <table class="w-full text-xs sm:text-sm border-collapse mt-3">
+        <thead><tr class="bg-slate-100 text-slate-700"><th class="border border-slate-200 p-2 text-left">Unit System</th><th class="border border-slate-200 p-2 text-left">추천 동작</th><th class="border border-slate-200 p-2 text-left">목적</th></tr></thead>
+        <tbody class="text-slate-700">
+          <tr><td class="border border-slate-200 p-2">Upper·Scapular(series)</td><td class="border border-slate-200 p-2">어깨뼈 세팅·앞톱니근 활성(Scapular Setting·Serratus, 리포머)</td><td class="border border-slate-200 p-2">견갑 안정·위쪽돌리기</td></tr>
+          <tr><td class="border border-slate-200 p-2">Spine·Extension</td><td class="border border-slate-200 p-2">등뼈 폄(Swan Prep)</td><td class="border border-slate-200 p-2">등뼈 가동 확보</td></tr>
+          <tr><td class="border border-slate-200 p-2">Spine·Rotation</td><td class="border border-slate-200 p-2">인어(Mermaid, 옆으로 늘이기)</td><td class="border border-slate-200 p-2">가슴우리 돌림·가쪽굽힘</td></tr>
+        </tbody>
+      </table>
+      <p class="text-sm text-slate-700 mt-3 rounded-lg bg-teal-50 border border-teal-100 p-3"><b>왜 효과적</b> — 견갑 운동은 봉우리밑 충돌증후군에서 <b>통증·장애 감소에 유익</b>(견갑 위치 변화 근거는 혼재)(Nodehi Moghadam 2019). 견갑 안정+등뼈 가동으로 봉우리밑 공간 스트레스 감소. <a class="text-teal-700 underline" href="https://doi.org/10.1016/j.jse.2019.05.037" target="_blank">DOI</a></p>
+    </div>
+
+    <!-- Case 4 -->
+    <div class="rounded-2xl border border-slate-200 bg-white p-5">
+      <div class="flex items-center gap-2"><span class="h-6 w-6 rounded-md bg-teal-600 text-white text-xs font-bold grid place-items-center">4</span><h3 class="font-bold text-slate-900">엉덩관절–무릎 · 무릎넙다리 통증(PFP(무릎넙다리통증, Patellofemoral Pain))</h3></div>
+      <p class="text-sm text-slate-600 mt-2"><b>사례</b>: 계단 내려갈 때·오래 앉은 뒤 무릎 앞쪽 통증, 스쿼트 시 무릎 안쪽 무너짐. 부종·잠김·발열 없음.</p>
+      <table class="w-full text-xs sm:text-sm border-collapse mt-3">
+        <thead><tr class="bg-slate-100 text-slate-700"><th class="border border-slate-200 p-2 text-left">Unit System</th><th class="border border-slate-200 p-2 text-left">추천 동작</th><th class="border border-slate-200 p-2 text-left">목적</th></tr></thead>
+        <tbody class="text-slate-700">
+          <tr><td class="border border-slate-200 p-2">Lower·Lateral chain</td><td class="border border-slate-200 p-2">옆으로 누워 엉덩관절 벌리기·가쪽돌리기(Side-lying Hip Abduction·External Rotation)</td><td class="border border-slate-200 p-2">중간볼기근·가쪽돌림근 강화</td></tr>
+          <tr><td class="border border-slate-200 p-2">Lower·Posterior chain</td><td class="border border-slate-200 p-2">다리 들기·엉덩관절 경첩(Bridge·Hip Hinge)</td><td class="border border-slate-200 p-2">볼기근-햄스트링 동원</td></tr>
+          <tr><td class="border border-slate-200 p-2">Co-contraction</td><td class="border border-slate-200 p-2">스쿼트/런지 정렬 조절(Squat/Lunge, 무통 범위)</td><td class="border border-slate-200 p-2">무릎 외반 조절</td></tr>
+        </tbody>
+      </table>
+      <p class="text-sm text-slate-700 mt-3 rounded-lg bg-teal-50 border border-teal-100 p-3"><b>왜 효과적</b> — 메타분석에서 <b>고관절 벌림근·가쪽돌림근 강화가 넙다리네갈래근 단독 강화보다 PFP 통증·기능에서 우수</b>(단·장기)(Alammari 2023). 근위부 조절이 무릎넙다리 정렬을 안정화. <a class="text-teal-700 underline" href="https://doi.org/10.3233/BMR-220017" target="_blank">DOI</a></p>
+    </div>
+
+    <!-- Case 5 -->
+    <div class="rounded-2xl border border-slate-200 bg-white p-5">
+      <div class="flex items-center gap-2"><span class="h-6 w-6 rounded-md bg-teal-600 text-white text-xs font-bold grid place-items-center">5</span><h3 class="font-bold text-slate-900">목–어깨 · 자세성 기계적 목통증</h3></div>
+      <p class="text-sm text-slate-600 mt-2"><b>사례</b>: 오래 컴퓨터 후 목·상부 등세모근 뻐근, 거북목. 어지럼·팔 방사·손기민성 저하 없음.</p>
+      <table class="w-full text-xs sm:text-sm border-collapse mt-3">
+        <thead><tr class="bg-slate-100 text-slate-700"><th class="border border-slate-200 p-2 text-left">Unit System</th><th class="border border-slate-200 p-2 text-left">추천 동작</th><th class="border border-slate-200 p-2 text-left">목적</th></tr></thead>
+        <tbody class="text-slate-700">
+          <tr><td class="border border-slate-200 p-2">Spine·Co-contraction</td><td class="border border-slate-200 p-2">머리목 굽힘(Craniocervical Flexion, 턱 끄덕임·압력 되먹임)</td><td class="border border-slate-200 p-2">깊은 목굽힘근 운동조절</td></tr>
+          <tr><td class="border border-slate-200 p-2">Upper·Scapular</td><td class="border border-slate-200 p-2">어깨뼈 세팅·아래등세모근 활성(Scapular Setting·Lower Trapezius)</td><td class="border border-slate-200 p-2">견갑 정렬·부하 분산</td></tr>
+          <tr><td class="border border-slate-200 p-2">Spine·Extension</td><td class="border border-slate-200 p-2">등뼈 폄 가동(Thoracic Extension)</td><td class="border border-slate-200 p-2">거북목 자세 완화</td></tr>
+        </tbody>
+      </table>
+      <p class="text-sm text-slate-700 mt-3 rounded-lg bg-teal-50 border border-teal-100 p-3"><b>왜 효과적</b> — <b>깊은 목굽힘근 운동조절 훈련(압력 바이오피드백)</b>이 목통증 강도·장애를 개선하고 근지구력 훈련보다 우수(Tsiringakis 2020). <a class="text-teal-700 underline" href="https://doi.org/10.1016/j.msksp.2020.102220" target="_blank">DOI</a></p>
+    </div>
+
+    <!-- Case 6 -->
+    <div class="rounded-2xl border border-slate-200 bg-white p-5">
+      <div class="flex items-center gap-2"><span class="h-6 w-6 rounded-md bg-teal-600 text-white text-xs font-bold grid place-items-center">6</span><h3 class="font-bold text-slate-900">무릎–발목 · 만성 발목 불안정</h3></div>
+      <p class="text-sm text-slate-600 mt-2"><b>사례</b>: 과거 반복 염좌, 울퉁불퉁한 길·한 발 서기서 자주 삐끗함(giving way). 급성 부종·부하 불능 없음.</p>
+      <table class="w-full text-xs sm:text-sm border-collapse mt-3">
+        <thead><tr class="bg-slate-100 text-slate-700"><th class="border border-slate-200 p-2 text-left">Unit System</th><th class="border border-slate-200 p-2 text-left">추천 동작</th><th class="border border-slate-200 p-2 text-left">목적</th></tr></thead>
+        <tbody class="text-slate-700">
+          <tr><td class="border border-slate-200 p-2">Lower·Ankle-Foot(series)</td><td class="border border-slate-200 p-2">발 속근육 활성(Short Foot)·저항밴드 발등굽힘/발바닥굽힘(Dorsi/Plantarflexion)</td><td class="border border-slate-200 p-2">발목 근력·감각</td></tr>
+          <tr><td class="border border-slate-200 p-2">Co-contraction</td><td class="border border-slate-200 p-2">한 발 균형(Single-leg Balance, 안정→불안정 지지면)</td><td class="border border-slate-200 p-2">고유수용·동적 균형</td></tr>
+          <tr><td class="border border-slate-200 p-2">Lower·Posterior chain</td><td class="border border-slate-200 p-2">발뒤꿈치 들기(Calf Raise, 양→편측)</td><td class="border border-slate-200 p-2">장딴지-가자미근 부하</td></tr>
+        </tbody>
+      </table>
+      <p class="text-sm text-slate-700 mt-3 rounded-lg bg-teal-50 border border-teal-100 p-3"><b>왜 효과적</b> — 메타분석에서 <b>균형 훈련이 만성 발목 불안정의 기능·불안정성·동적 균형을 유의하게 개선</b>(기능 개선은 근력 훈련보다 우수)(Mollà-Casanova 2021). <a class="text-teal-700 underline" href="https://doi.org/10.1177/02692155211022009" target="_blank">DOI</a></p>
+    </div>
+
+  </div>
+  <div class="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+    <b>적용 원칙 [권고]</b> — 모든 동작은 <b>무통(또는 관리 가능한 경미한) 범위</b>에서 시작해 점진적으로 부하를 올린다. 운동 중 2장의 STOP 신호가 나타나면 즉시 중단·의뢰한다. 통증이 4~6주 이상 개선되지 않으면(🟡) 의료 상담을 권한다.
+  </div>
+</section>
+
+<!-- ============ APPENDIX A ============ -->
+<section id="appendix" class="max-w-6xl mx-auto px-4 py-10">
+  <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">부록 A · 특수검사 수행법 (삽화 포함)</h2>
+  <p class="text-slate-600 mt-2 max-w-3xl">5장 Tier 3에서 언급한 저위험 특수검사의 수행법입니다. 삽화는 저작권에 저촉되지 않는 <b>자체 제작 개념도</b>입니다. 모든 검사는 <b>진단이 아니라 스크리닝</b>이며, 강사는 진단명을 확정하지 않습니다. [권고]</p>
+  <div class="mt-4 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-800"><b>스코프 경고</b> — 목동맥기능이상(VBI)·위쪽 목뼈 불안정을 확인하는 <b>고위험 유발검사는 강사가 시행하지 않는다</b>. 해당 위험요인이 의심되면 검사 대신 <b>의뢰</b>한다.</div>
+  <div class="mt-6 grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+    <div class="rounded-2xl border border-slate-200 bg-white p-4">
+      <div class="text-xs font-semibold text-teal-700">허리·골반</div>
+      <h3 class="font-bold text-slate-900 mt-0.5">SLR(다리 곧게 들어올리기, Straight Leg Raise)</h3>
+      <div class="mt-2"><svg style="width:100%;max-width:320px;height:auto;border:1px solid #e2e8f0;border-radius:10px;background:#fff" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" font-family="Noto Sans CJK KR,sans-serif">
+<rect x="0" y="0" width="320" height="210" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="10" y="20" font-size="13" font-weight="700" fill="#0f766e">SLR · 다리 곧게 들어올리기</text>
+<line x1="15" y1="150" x2="305" y2="150" stroke="#94a3b8" stroke-width="3"/><circle cx="40" cy="138" r="11" fill="#e2e8f0" stroke="#334155" stroke-width="2"/><line x1="52" y1="140" x2="150" y2="140" stroke="#334155" stroke-width="6" stroke-linecap="round"/><line x1="150" y1="140" x2="250" y2="140" stroke="#334155" stroke-width="6" stroke-linecap="round"/><line x1="150" y1="140" x2="215" y2="80" stroke="#334155" stroke-width="6" stroke-linecap="round"/><line x1="215" y1="80" x2="240" y2="120" stroke="#334155" stroke-width="6" stroke-linecap="round"/><line x1="200" y1="120" x2="235" y2="70" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/><path d="M235,70 L233.1,78.8 M235,70 L227.4,74.8" stroke="#dc2626" stroke-width="3" stroke-linecap="round" fill="none"/><text x="150" y="60" font-size="10" fill="#dc2626">통증/저림 재현 각도</text><text x="240" y="145" font-size="9" fill="#94a3b8">반대쪽 평평</text></svg></div>
+      <p class="text-sm text-slate-700 mt-2"><b>목적</b> · 허리 척추사이원반탈출·신경뿌리 자극 선별</p>
+      <p class="text-sm text-slate-700 mt-1"><b>방법</b></p>
+      <ol class="text-sm text-slate-700 list-decimal pl-5"><li>바로 누운 자세에서 무릎을 편 채 한쪽 다리를 검사자가 천천히 들어올린다.</li><li>30~70° 구간을 주시하며 방사 증상 여부를 확인한다.</li></ol>
+      <p class="text-sm text-slate-700 mt-1"><b>양성·해석</b> · 30~70°에서 다리 뒤로 뻗치는 방사통·저림이 재현되면 양성(단순 뒤넙다리 당김은 음성).</p>
+      <p class="text-sm mt-1 rounded-lg bg-amber-50 border border-amber-100 p-2 text-amber-900"><b>주의</b> · 통증이 아래로 확산되면 중단. 강사는 유발 정도만 관찰하고 신경학적 악화는 의뢰.</p>
+    </div>
+    <div class="rounded-2xl border border-slate-200 bg-white p-4">
+      <div class="text-xs font-semibold text-teal-700">골반·엉덩관절</div>
+      <h3 class="font-bold text-slate-900 mt-0.5">FABER(굽힘-벌림-가쪽돌림, Patrick 검사)</h3>
+      <div class="mt-2"><svg style="width:100%;max-width:320px;height:auto;border:1px solid #e2e8f0;border-radius:10px;background:#fff" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" font-family="Noto Sans CJK KR,sans-serif">
+<rect x="0" y="0" width="320" height="210" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="10" y="20" font-size="13" font-weight="700" fill="#0f766e">FABER · 굽힘-벌림-가쪽돌림</text>
+<line x1="15" y1="150" x2="305" y2="150" stroke="#94a3b8" stroke-width="3"/><circle cx="40" cy="138" r="11" fill="#e2e8f0" stroke="#334155" stroke-width="2"/><line x1="52" y1="140" x2="140" y2="140" stroke="#334155" stroke-width="6" stroke-linecap="round"/><line x1="140" y1="140" x2="200" y2="110" stroke="#334155" stroke-width="6" stroke-linecap="round"/><line x1="200" y1="110" x2="150" y2="140" stroke="#334155" stroke-width="6" stroke-linecap="round"/><line x1="140" y1="140" x2="250" y2="140" stroke="#334155" stroke-width="6" stroke-linecap="round"/><line x1="185" y1="95" x2="185" y2="130" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/><path d="M185,130 L181.5,121.7 M185,130 L188.5,121.7" stroke="#dc2626" stroke-width="3" stroke-linecap="round" fill="none"/><text x="150" y="70" font-size="10" fill="#dc2626">무릎 바깥·아래로 압박</text><text x="120" y="165" font-size="9" fill="#94a3b8">그림-4 자세</text></svg></div>
+      <p class="text-sm text-slate-700 mt-2"><b>목적</b> · 엉덩관절·엉치엉덩관절 병변 선별</p>
+      <p class="text-sm text-slate-700 mt-1"><b>방법</b></p>
+      <ol class="text-sm text-slate-700 list-decimal pl-5"><li>바로 누워 한쪽 발목을 반대쪽 무릎 위에 올려 '그림-4' 자세를 만든다.</li><li>검사 쪽 무릎을 바깥·아래로 부드럽게 눌러 벌린다.</li></ol>
+      <p class="text-sm text-slate-700 mt-1"><b>양성·해석</b> · 앞 샅 통증 → 엉덩관절, 뒤 엉덩이 통증 → 엉치엉덩관절 병변을 시사.</p>
+      <p class="text-sm mt-1 rounded-lg bg-amber-50 border border-amber-100 p-2 text-amber-900"><b>주의</b> · 무통 범위에서만. 급성 통증 시 중단.</p>
+    </div>
+    <div class="rounded-2xl border border-slate-200 bg-white p-4">
+      <div class="text-xs font-semibold text-teal-700">골반·엉덩관절</div>
+      <h3 class="font-bold text-slate-900 mt-0.5">FADIR(굽힘-모음-안쪽돌림) · 앞충돌검사</h3>
+      <div class="mt-2"><svg style="width:100%;max-width:320px;height:auto;border:1px solid #e2e8f0;border-radius:10px;background:#fff" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" font-family="Noto Sans CJK KR,sans-serif">
+<rect x="0" y="0" width="320" height="210" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="10" y="20" font-size="13" font-weight="700" fill="#0f766e">FADIR · 앞충돌검사</text>
+<line x1="15" y1="150" x2="305" y2="150" stroke="#94a3b8" stroke-width="3"/><circle cx="40" cy="138" r="11" fill="#e2e8f0" stroke="#334155" stroke-width="2"/><line x1="52" y1="140" x2="150" y2="140" stroke="#334155" stroke-width="6" stroke-linecap="round"/><line x1="150" y1="140" x2="150" y2="90" stroke="#334155" stroke-width="6" stroke-linecap="round"/><line x1="150" y1="90" x2="120" y2="120" stroke="#334155" stroke-width="6" stroke-linecap="round"/><line x1="150" y1="95" x2="120" y2="110" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/><path d="M120,110 L125.8,103.2 M120,110 L129.0,109.4" stroke="#dc2626" stroke-width="3" stroke-linecap="round" fill="none"/><line x1="135" y1="110" x2="120" y2="120" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/><path d="M120,120 L125.0,112.5 M120,120 L128.8,118.3" stroke="#dc2626" stroke-width="3" stroke-linecap="round" fill="none"/><text x="120" y="80" font-size="10" fill="#dc2626">굽힘90°+모음+안쪽돌림</text></svg></div>
+      <p class="text-sm text-slate-700 mt-2"><b>목적</b> · 넙다리절구충돌(FAI)·앞 관절순 자극 선별</p>
+      <p class="text-sm text-slate-700 mt-1"><b>방법</b></p>
+      <ol class="text-sm text-slate-700 list-decimal pl-5"><li>바로 누워 엉덩관절을 90° 굽힘한다.</li><li>모음 + 안쪽돌림을 부드럽게 더한다.</li></ol>
+      <p class="text-sm text-slate-700 mt-1"><b>양성·해석</b> · 앞 샅 통증·충돌감이 재현되면 양성(민감도가 높아 '아니다'를 배제하는 데 유용).</p>
+      <p class="text-sm mt-1 rounded-lg bg-amber-50 border border-amber-100 p-2 text-amber-900"><b>주의</b> · 자극적일 수 있어 non-irritable 상태에서만 시행.</p>
+    </div>
+    <div class="rounded-2xl border border-slate-200 bg-white p-4">
+      <div class="text-xs font-semibold text-teal-700">어깨·등</div>
+      <h3 class="font-bold text-slate-900 mt-0.5">Neer 검사 · 봉우리밑 충돌</h3>
+      <div class="mt-2"><svg style="width:100%;max-width:320px;height:auto;border:1px solid #e2e8f0;border-radius:10px;background:#fff" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" font-family="Noto Sans CJK KR,sans-serif">
+<rect x="0" y="0" width="320" height="210" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="10" y="20" font-size="13" font-weight="700" fill="#0f766e">Neer · 봉우리밑 충돌</text>
+<circle cx="150" cy="45" r="11" fill="#e2e8f0" stroke="#334155" stroke-width="2"/><line x1="150" y1="56" x2="150" y2="130" stroke="#334155" stroke-width="6" stroke-linecap="round"/><line x1="150" y1="75" x2="150" y2="30" stroke="#334155" stroke-width="6" stroke-linecap="round"/><line x1="150" y1="30" x2="150" y2="12" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/><path d="M150,12 L153.5,20.3 M150,12 L146.5,20.3" stroke="#dc2626" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M120,70 q-8,-30 0,-55" stroke="#0d9488" stroke-width="2" fill="none"/><text x="90" y="60" font-size="9" fill="#0d9488">어깨뼈 고정</text><text x="150" y="150" font-size="10" fill="#dc2626">팔 앞쪽으로 수동 거상</text></svg></div>
+      <p class="text-sm text-slate-700 mt-2"><b>목적</b> · 봉우리밑 충돌 선별</p>
+      <p class="text-sm text-slate-700 mt-1"><b>방법</b></p>
+      <ol class="text-sm text-slate-700 list-decimal pl-5"><li>검사자가 어깨뼈를 고정한다.</li><li>팔을 안쪽돌림 상태로 앞쪽으로 수동 최대 거상한다.</li></ol>
+      <p class="text-sm text-slate-700 mt-1"><b>양성·해석</b> · 거상 후반부에서 어깨 앞·가쪽 통증이 나타나면 양성.</p>
+      <p class="text-sm mt-1 rounded-lg bg-amber-50 border border-amber-100 p-2 text-amber-900"><b>주의</b> · 단독으로 확진하지 않고 다른 검사와 조합해 해석.</p>
+    </div>
+    <div class="rounded-2xl border border-slate-200 bg-white p-4">
+      <div class="text-xs font-semibold text-teal-700">어깨·등</div>
+      <h3 class="font-bold text-slate-900 mt-0.5">Hawkins-Kennedy 검사</h3>
+      <div class="mt-2"><svg style="width:100%;max-width:320px;height:auto;border:1px solid #e2e8f0;border-radius:10px;background:#fff" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" font-family="Noto Sans CJK KR,sans-serif">
+<rect x="0" y="0" width="320" height="210" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="10" y="20" font-size="13" font-weight="700" fill="#0f766e">Hawkins-Kennedy 검사</text>
+<circle cx="90" cy="55" r="11" fill="#e2e8f0" stroke="#334155" stroke-width="2"/><line x1="90" y1="66" x2="90" y2="140" stroke="#334155" stroke-width="6" stroke-linecap="round"/><line x1="90" y1="85" x2="170" y2="85" stroke="#334155" stroke-width="6" stroke-linecap="round"/><line x1="170" y1="85" x2="170" y2="120" stroke="#334155" stroke-width="6" stroke-linecap="round"/><line x1="178" y1="95" x2="178" y2="120" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/><path d="M178,120 L174.5,111.7 M178,120 L181.5,111.7" stroke="#dc2626" stroke-width="3" stroke-linecap="round" fill="none"/><text x="120" y="70" font-size="9" fill="#94a3b8">어깨 90° 굽힘</text><text x="120" y="145" font-size="10" fill="#dc2626">아래팔 안쪽돌림(내려)</text></svg></div>
+      <p class="text-sm text-slate-700 mt-2"><b>목적</b> · 봉우리밑 충돌 선별</p>
+      <p class="text-sm text-slate-700 mt-1"><b>방법</b></p>
+      <ol class="text-sm text-slate-700 list-decimal pl-5"><li>어깨를 90° 굽힘, 팔꿈치를 90°로 둔다.</li><li>아래팔을 아래로 내려 어깨를 안쪽돌림한다.</li></ol>
+      <p class="text-sm text-slate-700 mt-1"><b>양성·해석</b> · 어깨 통증이 유발되면 봉우리밑 충돌을 시사.</p>
+      <p class="text-sm mt-1 rounded-lg bg-amber-50 border border-amber-100 p-2 text-amber-900"><b>주의</b> · Neer와 함께 군집으로 해석.</p>
+    </div>
+    <div class="rounded-2xl border border-slate-200 bg-white p-4">
+      <div class="text-xs font-semibold text-teal-700">어깨·등</div>
+      <h3 class="font-bold text-slate-900 mt-0.5">Painful arc · 통증호</h3>
+      <div class="mt-2"><svg style="width:100%;max-width:320px;height:auto;border:1px solid #e2e8f0;border-radius:10px;background:#fff" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" font-family="Noto Sans CJK KR,sans-serif">
+<rect x="0" y="0" width="320" height="210" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="10" y="20" font-size="13" font-weight="700" fill="#0f766e">Painful arc · 통증호</text>
+<circle cx="60" cy="150" r="11" fill="#e2e8f0" stroke="#334155" stroke-width="2"/><line x1="60" y1="161" x2="60" y2="120" stroke="#334155" stroke-width="6" stroke-linecap="round"/><path d="M60,140 A70,70 0 0 1 200,140" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/><path d="M96,86 A70,70 0 0 1 164,86" fill="none" stroke="#dc2626" stroke-width="7"/><text x="105" y="70" font-size="10" fill="#dc2626">60~120° 통증호</text><text x="150" y="150" font-size="9" fill="#94a3b8">벌림 0→180°</text></svg></div>
+      <p class="text-sm text-slate-700 mt-2"><b>목적</b> · 봉우리밑 병변 선별</p>
+      <p class="text-sm text-slate-700 mt-1"><b>방법</b></p>
+      <ol class="text-sm text-slate-700 list-decimal pl-5"><li>팔을 벌림 0°에서 180°까지 능동으로 천천히 올린다.</li></ol>
+      <p class="text-sm text-slate-700 mt-1"><b>양성·해석</b> · 60~120° 구간에서 통증이 크고 그 위·아래에서 덜하면 통증호 양성.</p>
+      <p class="text-sm mt-1 rounded-lg bg-amber-50 border border-amber-100 p-2 text-amber-900"><b>주의</b> · 능동 거상이 가능한 경우에 관찰.</p>
+    </div>
+    <div class="rounded-2xl border border-slate-200 bg-white p-4">
+      <div class="text-xs font-semibold text-teal-700">어깨·등</div>
+      <h3 class="font-bold text-slate-900 mt-0.5">Empty can(Jobe) · 가시위근</h3>
+      <div class="mt-2"><svg style="width:100%;max-width:320px;height:auto;border:1px solid #e2e8f0;border-radius:10px;background:#fff" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" font-family="Noto Sans CJK KR,sans-serif">
+<rect x="0" y="0" width="320" height="210" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="10" y="20" font-size="13" font-weight="700" fill="#0f766e">Empty can(Jobe) · 가시위근</text>
+<circle cx="150" cy="50" r="11" fill="#e2e8f0" stroke="#334155" stroke-width="2"/><line x1="150" y1="61" x2="150" y2="140" stroke="#334155" stroke-width="6" stroke-linecap="round"/><line x1="150" y1="80" x2="90" y2="60" stroke="#334155" stroke-width="6" stroke-linecap="round"/><line x1="150" y1="80" x2="210" y2="60" stroke="#334155" stroke-width="6" stroke-linecap="round"/><text x="70" y="50" font-size="9" fill="#94a3b8">엄지 아래로</text><text x="200" y="50" font-size="9" fill="#94a3b8">엄지 아래로</text><line x1="90" y1="55" x2="90" y2="80" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/><path d="M90,80 L86.5,71.7 M90,80 L93.5,71.7" stroke="#dc2626" stroke-width="3" stroke-linecap="round" fill="none"/><line x1="210" y1="55" x2="210" y2="80" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/><path d="M210,80 L206.5,71.7 M210,80 L213.5,71.7" stroke="#dc2626" stroke-width="3" stroke-linecap="round" fill="none"/><text x="110" y="160" font-size="10" fill="#dc2626">아래로 저항(빈 캔)</text></svg></div>
+      <p class="text-sm text-slate-700 mt-2"><b>목적</b> · 가시위근(supraspinatus) 병변 선별</p>
+      <p class="text-sm text-slate-700 mt-1"><b>방법</b></p>
+      <ol class="text-sm text-slate-700 list-decimal pl-5"><li>어깨면에서 팔을 90° 벌리고 엄지를 아래로(빈 캔을 따르듯) 향한다.</li><li>검사자가 팔을 아래로 저항한다.</li></ol>
+      <p class="text-sm text-slate-700 mt-1"><b>양성·해석</b> · 통증·위약이 나타나면 가시위근 병변을 시사(Jobe 민감도 상대적으로 높음).</p>
+      <p class="text-sm mt-1 rounded-lg bg-amber-50 border border-amber-100 p-2 text-amber-900"><b>주의</b> · 통증호 회피, 부하는 점진적으로.</p>
+    </div>
+    <div class="rounded-2xl border border-slate-200 bg-white p-4">
+      <div class="text-xs font-semibold text-teal-700">어깨·등</div>
+      <h3 class="font-bold text-slate-900 mt-0.5">Drop arm · 팔 떨굼</h3>
+      <div class="mt-2"><svg style="width:100%;max-width:320px;height:auto;border:1px solid #e2e8f0;border-radius:10px;background:#fff" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" font-family="Noto Sans CJK KR,sans-serif">
+<rect x="0" y="0" width="320" height="210" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="10" y="20" font-size="13" font-weight="700" fill="#0f766e">Drop arm · 팔 떨굼</text>
+<circle cx="90" cy="50" r="11" fill="#e2e8f0" stroke="#334155" stroke-width="2"/><line x1="90" y1="61" x2="90" y2="140" stroke="#334155" stroke-width="6" stroke-linecap="round"/><line x1="90" y1="80" x2="180" y2="55" stroke="#334155" stroke-width="6" stroke-linecap="round"/><path d="M180,55 q10,40 -5,70" stroke="#94a3b8" stroke-width="2" fill="none" stroke-dasharray="4 3"/><line x1="178" y1="90" x2="172" y2="130" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/><path d="M172,130 L169.8,121.3 M172,130 L176.7,122.3" stroke="#dc2626" stroke-width="3" stroke-linecap="round" fill="none"/><text x="120" y="160" font-size="10" fill="#dc2626">갑자기 툭 떨어짐</text><text x="110" y="45" font-size="9" fill="#94a3b8">90°서 천천히 내리기</text></svg></div>
+      <p class="text-sm text-slate-700 mt-2"><b>목적</b> · 돌림근띠 큰 파열 선별</p>
+      <p class="text-sm text-slate-700 mt-1"><b>방법</b></p>
+      <ol class="text-sm text-slate-700 list-decimal pl-5"><li>팔을 90° 이상 벌린 뒤 천천히 내리게 한다.</li></ol>
+      <p class="text-sm text-slate-700 mt-1"><b>양성·해석</b> · 팔이 특정 지점에서 갑자기 툭 떨어지면 양성(특이도 높음).</p>
+      <p class="text-sm mt-1 rounded-lg bg-amber-50 border border-amber-100 p-2 text-amber-900"><b>주의</b> · 낙하 시 부상 주의 — 검사자가 받칠 준비.</p>
+    </div>
+    <div class="rounded-2xl border border-slate-200 bg-white p-4">
+      <div class="text-xs font-semibold text-teal-700">엉덩관절·무릎</div>
+      <h3 class="font-bold text-slate-900 mt-0.5">Ottawa Knee 규칙</h3>
+      <div class="mt-2"><svg style="width:100%;max-width:320px;height:auto;border:1px solid #e2e8f0;border-radius:10px;background:#fff" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" font-family="Noto Sans CJK KR,sans-serif">
+<rect x="0" y="0" width="320" height="210" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="10" y="20" font-size="13" font-weight="700" fill="#0f766e">Ottawa Knee 규칙</text>
+<line x1="150" y1="40" x2="150" y2="100" stroke="#334155" stroke-width="10" stroke-linecap="round"/><line x1="150" y1="100" x2="150" y2="165" stroke="#334155" stroke-width="10" stroke-linecap="round"/><circle cx="150" cy="100" r="12" fill="#e2e8f0" stroke="#334155" stroke-width="2"/><circle cx="150" cy="100" r="3" fill="#dc2626"/><circle cx="172" cy="112" r="3" fill="#dc2626"/><text x="168" y="105" font-size="9" fill="#dc2626">무릎뼈 압통</text><text x="180" y="120" font-size="9" fill="#dc2626">종아리뼈머리 압통</text><text x="15" y="185" font-size="9" fill="#334155">55세↑ · 90° 굽힘불가 · 4보 보행불가 → 촬영</text></svg></div>
+      <p class="text-sm text-slate-700 mt-2"><b>목적</b> · 무릎 골절의 영상 촬영 필요성 선별(민감도 100%)</p>
+      <p class="text-sm text-slate-700 mt-1"><b>방법</b></p>
+      <ol class="text-sm text-slate-700 list-decimal pl-5"><li>다음 5가지를 확인한다: ① 55세 이상 ② 무릎뼈 단독 압통 ③ 종아리뼈머리 압통 ④ 무릎 90° 굽힘 불가 ⑤ 부상 직후·내원 시 4보 체중지지 보행 불가.</li></ol>
+      <p class="text-sm text-slate-700 mt-1"><b>양성·해석</b> · 하나라도 해당하면 골절 배제를 위해 촬영 대상 → 의뢰(촬영 판단은 의료진).</p>
+      <p class="text-sm mt-1 rounded-lg bg-amber-50 border border-amber-100 p-2 text-amber-900"><b>주의</b> · 급성 외상 맥락에서 사용. 강사는 선별만.</p>
+    </div>
+    <div class="rounded-2xl border border-slate-200 bg-white p-4">
+      <div class="text-xs font-semibold text-teal-700">엉덩관절·무릎</div>
+      <h3 class="font-bold text-slate-900 mt-0.5">McMurray · 반달연골</h3>
+      <div class="mt-2"><svg style="width:100%;max-width:320px;height:auto;border:1px solid #e2e8f0;border-radius:10px;background:#fff" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" font-family="Noto Sans CJK KR,sans-serif">
+<rect x="0" y="0" width="320" height="210" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="10" y="20" font-size="13" font-weight="700" fill="#0f766e">McMurray · 반달연골</text>
+<line x1="15" y1="150" x2="305" y2="150" stroke="#94a3b8" stroke-width="3"/><circle cx="40" cy="138" r="11" fill="#e2e8f0" stroke="#334155" stroke-width="2"/><line x1="52" y1="140" x2="150" y2="140" stroke="#334155" stroke-width="6" stroke-linecap="round"/><line x1="150" y1="140" x2="150" y2="100" stroke="#334155" stroke-width="6" stroke-linecap="round"/><line x1="150" y1="100" x2="120" y2="140" stroke="#334155" stroke-width="6" stroke-linecap="round"/><path d="M120,140 q20,15 40,0" stroke="#dc2626" stroke-width="3" fill="none"/><line x1="155" y1="150" x2="168" y2="140" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/><path d="M168,140 L163.6,147.8 M168,140 L159.3,142.3" stroke="#dc2626" stroke-width="3" stroke-linecap="round" fill="none"/><text x="120" y="90" font-size="10" fill="#dc2626">정강뼈 돌리며 폄</text><text x="30" y="175" font-size="9" fill="#94a3b8">관절선 클릭·통증</text></svg></div>
+      <p class="text-sm text-slate-700 mt-2"><b>목적</b> · 반달연골 병변 선별</p>
+      <p class="text-sm text-slate-700 mt-1"><b>방법</b></p>
+      <ol class="text-sm text-slate-700 list-decimal pl-5"><li>바로 누워 무릎을 최대한 굽힌다.</li><li>정강뼈를 안·바깥으로 돌리며 무릎을 서서히 편다.</li></ol>
+      <p class="text-sm text-slate-700 mt-1"><b>양성·해석</b> · 관절선에서 클릭·통증이 재현되면 반달연골 병변을 시사(관절선 압통 병용).</p>
+      <p class="text-sm mt-1 rounded-lg bg-amber-50 border border-amber-100 p-2 text-amber-900"><b>주의</b> · 통증 심하면 중단.</p>
+    </div>
+    <div class="rounded-2xl border border-slate-200 bg-white p-4">
+      <div class="text-xs font-semibold text-teal-700">엉덩관절·무릎</div>
+      <h3 class="font-bold text-slate-900 mt-0.5">Lachman · 앞십자인대(ACL)</h3>
+      <div class="mt-2"><svg style="width:100%;max-width:320px;height:auto;border:1px solid #e2e8f0;border-radius:10px;background:#fff" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" font-family="Noto Sans CJK KR,sans-serif">
+<rect x="0" y="0" width="320" height="210" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="10" y="20" font-size="13" font-weight="700" fill="#0f766e">Lachman · 앞십자인대</text>
+<line x1="70" y1="120" x2="150" y2="110" stroke="#334155" stroke-width="9" stroke-linecap="round"/><line x1="150" y1="110" x2="235" y2="130" stroke="#334155" stroke-width="9" stroke-linecap="round"/><circle cx="150" cy="110" r="8" fill="#e2e8f0" stroke="#334155" stroke-width="2"/><line x1="200" y1="125" x2="215" y2="112" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/><path d="M215,112 L211.0,120.1 M215,112 L206.4,114.8" stroke="#dc2626" stroke-width="3" stroke-linecap="round" fill="none"/><text x="150" y="150" font-size="10" fill="#dc2626">정강뼈 앞으로 당김(25° 굽힘)</text><text x="60" y="105" font-size="9" fill="#0d9488">넙다리뼈 고정</text></svg></div>
+      <p class="text-sm text-slate-700 mt-2"><b>목적</b> · 앞십자인대 손상 선별(가장 타당한 검사)</p>
+      <p class="text-sm text-slate-700 mt-1"><b>방법</b></p>
+      <ol class="text-sm text-slate-700 list-decimal pl-5"><li>무릎을 20~30° 굽힘한다.</li><li>한 손으로 넙다리뼈를 고정하고 다른 손으로 정강뼈 근위부를 앞으로 당긴다.</li></ol>
+      <p class="text-sm text-slate-700 mt-1"><b>양성·해석</b> · 앞 이동이 증가하고 단단한 끝느낌이 소실되면 양성(민감도 85%·특이도 94%).</p>
+      <p class="text-sm mt-1 rounded-lg bg-amber-50 border border-amber-100 p-2 text-amber-900"><b>주의</b> · 급성 통증·부종 시 무리하지 않는다.</p>
+    </div>
+    <div class="rounded-2xl border border-slate-200 bg-white p-4">
+      <div class="text-xs font-semibold text-teal-700">엉덩관절·무릎</div>
+      <h3 class="font-bold text-slate-900 mt-0.5">앞당김검사(무릎) · ACL</h3>
+      <div class="mt-2"><svg style="width:100%;max-width:320px;height:auto;border:1px solid #e2e8f0;border-radius:10px;background:#fff" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" font-family="Noto Sans CJK KR,sans-serif">
+<rect x="0" y="0" width="320" height="210" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="10" y="20" font-size="13" font-weight="700" fill="#0f766e">앞당김검사(무릎) · ACL</text>
+<line x1="15" y1="165" x2="305" y2="165" stroke="#94a3b8" stroke-width="3"/><line x1="150" y1="165" x2="150" y2="110" stroke="#334155" stroke-width="9" stroke-linecap="round"/><line x1="150" y1="110" x2="150" y2="110" stroke="#334155" stroke-width="6" stroke-linecap="round"/><line x1="150" y1="110" x2="215" y2="120" stroke="#334155" stroke-width="9" stroke-linecap="round"/><rect x="205" y="120" width="18" height="10" fill="#94a3b8"/><line x1="165" y1="118" x2="190" y2="112" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/><path d="M190,112 L182.8,117.3 M190,112 L181.1,110.5" stroke="#dc2626" stroke-width="3" stroke-linecap="round" fill="none"/><text x="150" y="95" font-size="10" fill="#dc2626">정강뼈 앞으로 당김</text><text x="120" y="150" font-size="9" fill="#94a3b8">무릎 90° · 발 고정</text></svg></div>
+      <p class="text-sm text-slate-700 mt-2"><b>목적</b> · 앞십자인대 손상 선별(만성에 유용)</p>
+      <p class="text-sm text-slate-700 mt-1"><b>방법</b></p>
+      <ol class="text-sm text-slate-700 list-decimal pl-5"><li>무릎을 90° 굽힘하고 발을 고정한다.</li><li>정강뼈 근위부를 앞으로 당긴다.</li></ol>
+      <p class="text-sm text-slate-700 mt-1"><b>양성·해석</b> · 앞 이동이 증가하면 양성(만성 조건 민감도 92%·특이도 91%).</p>
+      <p class="text-sm mt-1 rounded-lg bg-amber-50 border border-amber-100 p-2 text-amber-900"><b>주의</b> · Lachman과 병용 해석.</p>
+    </div>
+    <div class="rounded-2xl border border-slate-200 bg-white p-4">
+      <div class="text-xs font-semibold text-teal-700">목·어깨</div>
+      <h3 class="font-bold text-slate-900 mt-0.5">Spurling · 목 신경뿌리</h3>
+      <div class="mt-2"><svg style="width:100%;max-width:320px;height:auto;border:1px solid #e2e8f0;border-radius:10px;background:#fff" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" font-family="Noto Sans CJK KR,sans-serif">
+<rect x="0" y="0" width="320" height="210" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="10" y="20" font-size="13" font-weight="700" fill="#0f766e">Spurling · 목 신경뿌리</text>
+<circle cx="150" cy="60" r="11" fill="#e2e8f0" stroke="#334155" stroke-width="2"/><line x1="150" y1="71" x2="150" y2="150" stroke="#334155" stroke-width="6" stroke-linecap="round"/><path d="M150,49 q18,-6 26,8" stroke="#334155" stroke-width="2" fill="none"/><line x1="150" y1="20" x2="150" y2="44" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/><path d="M150,44 L146.5,35.7 M150,44 L153.5,35.7" stroke="#dc2626" stroke-width="3" stroke-linecap="round" fill="none"/><text x="150" y="175" font-size="10" fill="#dc2626">머리 폄+옆굽힘 쪽으로 축 압박</text><text x="180" y="60" font-size="9" fill="#94a3b8">→ 팔 방사통 재현</text></svg></div>
+      <p class="text-sm text-slate-700 mt-2"><b>목적</b> · 목 신경뿌리병증 선별</p>
+      <p class="text-sm text-slate-700 mt-1"><b>방법</b></p>
+      <ol class="text-sm text-slate-700 list-decimal pl-5"><li>목을 증상 쪽으로 폄 + 옆굽힘한다.</li><li>머리 위에서 부드럽게 축 방향으로 압박한다.</li></ol>
+      <p class="text-sm text-slate-700 mt-1"><b>양성·해석</b> · 같은 쪽 팔로 내려가는 방사통이 재현되면 양성(특이도 높음).</p>
+      <p class="text-sm mt-1 rounded-lg bg-amber-50 border border-amber-100 p-2 text-amber-900"><b>주의</b> · ★ 어지럼·전신 신경증상 유발 시 즉시 중단·의뢰. 고위험 목 스크리닝(VBI·위쪽 목뼈 불안정)은 강사 시행 금지.</p>
+    </div>
+    <div class="rounded-2xl border border-slate-200 bg-white p-4">
+      <div class="text-xs font-semibold text-teal-700">무릎·발목</div>
+      <h3 class="font-bold text-slate-900 mt-0.5">Ottawa Ankle 규칙</h3>
+      <div class="mt-2"><svg style="width:100%;max-width:320px;height:auto;border:1px solid #e2e8f0;border-radius:10px;background:#fff" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" font-family="Noto Sans CJK KR,sans-serif">
+<rect x="0" y="0" width="320" height="210" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="10" y="20" font-size="13" font-weight="700" fill="#0f766e">Ottawa Ankle 규칙</text>
+<path d="M70,150 L210,150 L235,150 Q250,150 250,135 L250,120" fill="none" stroke="#334155" stroke-width="6" stroke-linecap="round"/><line x1="250" y1="120" x2="250" y2="60" stroke="#334155" stroke-width="7" stroke-linecap="round"/><circle cx="250" cy="130" r="3" fill="#dc2626"/><circle cx="70" cy="150" r="3" fill="#dc2626"/><text x="150" y="100" font-size="9" fill="#dc2626">복사뼈 뒤모서리 압통</text><text x="30" y="175" font-size="9" fill="#334155">5번 발허리뼈·발배뼈·체중지지 불가 → 촬영</text></svg></div>
+      <p class="text-sm text-slate-700 mt-2"><b>목적</b> · 발목·중족 골절의 영상 촬영 필요성 선별(민감도 ~100%)</p>
+      <p class="text-sm text-slate-700 mt-1"><b>방법</b></p>
+      <ol class="text-sm text-slate-700 list-decimal pl-5"><li>다음을 확인한다: 가쪽/안쪽 복사뼈 뒤모서리 압통 · 5번 발허리뼈 바닥 압통 · 발배뼈 압통 · 부상 직후·내원 시 4보 체중지지 불가.</li></ol>
+      <p class="text-sm text-slate-700 mt-1"><b>양성·해석</b> · 해당 항목이 있으면 골절 배제를 위해 촬영 대상 → 의뢰.</p>
+      <p class="text-sm mt-1 rounded-lg bg-amber-50 border border-amber-100 p-2 text-amber-900"><b>주의</b> · 급성 외상 맥락에서 사용.</p>
+    </div>
+    <div class="rounded-2xl border border-slate-200 bg-white p-4">
+      <div class="text-xs font-semibold text-teal-700">무릎·발목</div>
+      <h3 class="font-bold text-slate-900 mt-0.5">Thompson · 발꿈치힘줄 파열</h3>
+      <div class="mt-2"><svg style="width:100%;max-width:320px;height:auto;border:1px solid #e2e8f0;border-radius:10px;background:#fff" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" font-family="Noto Sans CJK KR,sans-serif">
+<rect x="0" y="0" width="320" height="210" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="10" y="20" font-size="13" font-weight="700" fill="#0f766e">Thompson · 발꿈치힘줄 파열</text>
+<line x1="15" y1="150" x2="305" y2="150" stroke="#94a3b8" stroke-width="3"/><circle cx="40" cy="138" r="11" fill="#e2e8f0" stroke="#334155" stroke-width="2"/><line x1="52" y1="140" x2="150" y2="140" stroke="#334155" stroke-width="6" stroke-linecap="round"/><line x1="150" y1="140" x2="215" y2="140" stroke="#334155" stroke-width="6" stroke-linecap="round"/><line x1="215" y1="140" x2="235" y2="120" stroke="#334155" stroke-width="6" stroke-linecap="round"/><ellipse cx="185" cy="132" rx="14" ry="8" fill="none" stroke="#dc2626" stroke-width="2.5"/><line x1="185" y1="118" x2="185" y2="127" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/><path d="M185,127 L181.5,118.7 M185,127 L188.5,118.7" stroke="#dc2626" stroke-width="3" stroke-linecap="round" fill="none"/><line x1="228" y1="124" x2="236" y2="110" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/><path d="M236,110 L234.9,118.9 M236,110 L228.8,115.5" stroke="#dc2626" stroke-width="3" stroke-linecap="round" fill="none"/><text x="150" y="100" font-size="10" fill="#dc2626">장딴지 쥐기→정상: 발바닥굽힘</text><text x="150" y="170" font-size="9" fill="#94a3b8">엎드려·무릎 굽힘</text></svg></div>
+      <p class="text-sm text-slate-700 mt-2"><b>목적</b> · 발꿈치힘줄(아킬레스건) 완전파열 선별</p>
+      <p class="text-sm text-slate-700 mt-1"><b>방법</b></p>
+      <ol class="text-sm text-slate-700 list-decimal pl-5"><li>엎드려 무릎을 90° 굽히거나 발을 침대 밖으로 둔다.</li><li>장딴지 근육을 손으로 쥔다.</li></ol>
+      <p class="text-sm text-slate-700 mt-1"><b>양성·해석</b> · 정상은 발바닥굽힘이 일어남 — 발이 움직이지 않으면 완전파열을 시사(양성).</p>
+      <p class="text-sm mt-1 rounded-lg bg-amber-50 border border-amber-100 p-2 text-amber-900"><b>주의</b> · 양성 의심 시 부하 저측굴곡 금지, 의뢰.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REFERENCES ============ -->
+<section id="refs" class="max-w-6xl mx-auto px-4 py-10">
+  <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">근거 및 참고문헌</h2>
+  <p class="text-sm text-slate-600 mt-2">아래 학술 문헌은 관련 학술지 게재 논문입니다. red flag·특수검사 항목은 대체로 단독 진단정확도가 낮으므로 <b>임상추론 경로</b>로 사용해야 합니다.</p>
+  <ol class="mt-4 space-y-2 text-sm text-slate-700 list-decimal pl-5">
+    <li>Finucane LM, et al. <b>International Framework for Red Flags for Potential Serious Spinal Pathologies.</b> J Orthop Sports Phys Ther. 2020;50(7):350-372. <a class="text-teal-700 underline" href="https://doi.org/10.2519/jospt.2020.9971" target="_blank">DOI</a></li>
+    <li>Verhagen AP, et al. <b>Red flags presented in current low back pain guidelines: a review.</b> Eur Spine J. 2016;25(9):2788-2802. <a class="text-teal-700 underline" href="https://doi.org/10.1007/s00586-016-4684-0" target="_blank">DOI</a></li>
+    <li>Verhagen AP, et al. <b>Most red flags for malignancy in low back pain guidelines lack empirical support: a systematic review.</b> Pain. 2017;158(10):1860-1868. <a class="text-teal-700 underline" href="https://doi.org/10.1097/j.pain.0000000000000998" target="_blank">DOI</a></li>
+    <li>Oliveira CB, et al. <b>Clinical practice guidelines for the management of non-specific low back pain in primary care: an updated overview.</b> Eur Spine J. 2018;27(11):2791-2803. <a class="text-teal-700 underline" href="https://doi.org/10.1007/s00586-018-5673-2" target="_blank">DOI</a></li>
+    <li>Todd NV. <b>Guidelines for cauda equina syndrome. Red flags and white flags.</b> Br J Neurosurg. 2017;31(3):336-339. <a class="text-teal-700 underline" href="https://doi.org/10.1080/02688697.2017.1297364" target="_blank">DOI</a></li>
+    <li>Keohane D, et al. <b>A prospective review of Cauda Equina Syndrome referrals received by an on-call orthopaedic department at a major trauma unit.</b> Ir J Med Sci. 2024;193(4):1873-1878. <a class="text-teal-700 underline" href="https://doi.org/10.1007/s11845-024-03678-6" target="_blank">DOI</a></li>
+    <li>Rushton A, et al. <b>International framework for examination of the cervical region for potential of Cervical Arterial Dysfunction prior to Orthopaedic Manual Therapy intervention.</b> Man Ther. 2014;19(3):222-228. <a class="text-teal-700 underline" href="https://doi.org/10.1016/j.math.2013.11.005" target="_blank">DOI</a></li>
+    <li>de Best RF, et al. <b>Interexaminer Agreement and Reliability of an Internationally Endorsed Screening Framework for Cervical Vascular Risks (Go4Safe).</b> Phys Ther. 2021;101(10):pzab166. <a class="text-teal-700 underline" href="https://doi.org/10.1093/ptj/pzab166" target="_blank">DOI</a></li>
+    <li>Brindisino F, et al. <b>Recognition of pulmonary pathology in a patient presenting with shoulder pain.</b> Physiother Theory Pract. 2020;38(4):597-607. <a class="text-teal-700 underline" href="https://doi.org/10.1080/09593985.2020.1768611" target="_blank">DOI</a></li>
+    <li>Sforza C, et al. <b>Spontaneous spleen rupture mimicking non-specific thoracic pain: A rare case in physiotherapy practice.</b> Physiother Theory Pract. 2022;39(3):641-649. <a class="text-teal-700 underline" href="https://doi.org/10.1080/09593985.2021.2021578" target="_blank">DOI</a></li>
+    <li>Bauersachs RM. <b>Clinical presentation of deep vein thrombosis and pulmonary embolism.</b> Best Pract Res Clin Haematol. 2012;25(3):243-251. <a class="text-teal-700 underline" href="https://doi.org/10.1016/j.beha.2012.07.004" target="_blank">DOI</a></li>
+    <li>Hegedus EJ, et al. <b>Which physical examination tests provide clinicians with the most value when examining the shoulder? Update of a systematic review with meta-analysis of individual tests.</b> Br J Sports Med. 2012;46(14):964-978. <a class="text-teal-700 underline" href="https://doi.org/10.1136/bjsports-2012-091066" target="_blank">DOI</a></li>
+    <li>Lädermann A, et al. <b>Reliable diagnosis of posterosuperior rotator cuff tears requires a combination of clinical tests.</b> Knee Surg Sports Traumatol Arthrosc. 2021;29(7):2118-2133. <a class="text-teal-700 underline" href="https://doi.org/10.1007/s00167-020-06136-9" target="_blank">DOI</a></li>
+    <li>Scaia V, Baxter D, Cook C. <b>The pain provocation-based straight leg raise test for diagnosis of lumbar disc herniation, lumbar radiculopathy, and/or sciatica: a systematic review of clinical utility.</b> J Back Musculoskelet Rehabil. 2012;25(4):215-223. <a class="text-teal-700 underline" href="https://doi.org/10.3233/BMR-2012-0339" target="_blank">DOI</a></li>
+    <li>Pålsson A, et al. <b>Combining results from hip impingement and range of motion tests can increase diagnostic accuracy in patients with FAI syndrome.</b> Knee Surg Sports Traumatol Arthrosc. 2020;28(10):3382-3392. <a class="text-teal-700 underline" href="https://doi.org/10.1007/s00167-020-06005-5" target="_blank">DOI</a></li>
+    <li>Emparanza JI, Aginaga JR. <b>Validation of the Ottawa Knee Rules.</b> Ann Emerg Med. 2001;38(4):364-368. <a class="text-teal-700 underline" href="https://doi.org/10.1067/mem.2001.118011" target="_blank">DOI</a></li>
+    <li>Meserve BB, Cleland JA, Boucher TR. <b>A meta-analysis examining clinical test utilities for assessing meniscal injury.</b> Clin Rehabil. 2008;22(2):143-161. <a class="text-teal-700 underline" href="https://doi.org/10.1177/0269215507080130" target="_blank">DOI</a></li>
+    <li>Benjaminse A, Gokeler A, van der Schans CP. <b>Clinical diagnosis of an anterior cruciate ligament rupture: a meta-analysis.</b> J Orthop Sports Phys Ther. 2006;36(5):267-288. <a class="text-teal-700 underline" href="https://doi.org/10.2519/jospt.2006.2011" target="_blank">DOI</a></li>
+    <li>Bachmann LM, et al. <b>Accuracy of Ottawa ankle rules to exclude fractures of the ankle and mid-foot: systematic review.</b> BMJ. 2003;326(7386):417. <a class="text-teal-700 underline" href="https://doi.org/10.1136/bmj.326.7386.417" target="_blank">DOI</a></li>
+    <li>Sleijser-Koehorst MLS, et al. <b>Diagnostic accuracy of patient interview items and clinical tests for cervical radiculopathy.</b> Physiotherapy. 2021;111:74-82. <a class="text-teal-700 underline" href="https://doi.org/10.1016/j.physio.2020.07.007" target="_blank">DOI</a></li>
+    <li>Li Y, et al. <b>Exercise intervention for patients with chronic low back pain: a systematic review and network meta-analysis.</b> Front Public Health. 2023;11:1155225. <a class="text-teal-700 underline" href="https://doi.org/10.3389/fpubh.2023.1155225" target="_blank">DOI</a></li>
+    <li>Harris-Hayes M, et al. <b>Reduced Hip Adduction Is Associated With Improved Function After Movement-Pattern Training in Young People With Chronic Hip Joint Pain.</b> J Orthop Sports Phys Ther. 2018;48(4):316-324. <a class="text-teal-700 underline" href="https://doi.org/10.2519/jospt.2018.7810" target="_blank">DOI</a></li>
+    <li>Nodehi Moghadam A, et al. <b>Exercise therapy may affect scapular position and motion in individuals with scapular dyskinesis: a systematic review of clinical trials.</b> J Shoulder Elbow Surg. 2020;29(1):e29-e36. <a class="text-teal-700 underline" href="https://doi.org/10.1016/j.jse.2019.05.037" target="_blank">DOI</a></li>
+    <li>Alammari A, et al. <b>Effect of hip abductors and lateral rotators' muscle strengthening on pain and functional outcome in adult patients with patellofemoral pain: a systematic review and meta-analysis.</b> J Back Musculoskelet Rehabil. 2023;36(1):35-60. <a class="text-teal-700 underline" href="https://doi.org/10.3233/BMR-220017" target="_blank">DOI</a></li>
+    <li>Tsiringakis G, et al. <b>Motor control training of deep neck flexors with pressure biofeedback improves pain and disability in patients with neck pain: a systematic review and meta-analysis.</b> Musculoskelet Sci Pract. 2020;50:102220. <a class="text-teal-700 underline" href="https://doi.org/10.1016/j.msksp.2020.102220" target="_blank">DOI</a></li>
+    <li>Mollà-Casanova S, et al. <b>Effects of balance training on functionality, ankle instability, and dynamic balance outcomes in people with chronic ankle instability: systematic review and meta-analysis.</b> Clin Rehabil. 2021;35(12):1694-1709. <a class="text-teal-700 underline" href="https://doi.org/10.1177/02692155211022009" target="_blank">DOI</a></li>
+  </ol>
+  <p class="text-sm text-slate-600 mt-4"><b>교재 자료(협회 보유)</b>: Sluka KA. <i>Mechanisms and Management of Pain for the Physical Therapist</i> (2016); Butler DS &amp; Moseley GL. <i>Explain Pain</i> (2013); Sahrmann S. <i>Movement Impairment Syndromes</i> (2013); Maigne R. <i>Diagnosis and Treatment of Pain of Vertebral Origin</i>. 및 협회 「재활 필라테스를 위한 통증 과학」 원고(v3), 「Level 1·2 Unit system」 동작 분류표.</p>
+  <p class="text-xs text-slate-400 mt-6">© 굿얼라인재활필라테스협회 · Advanced Course 「통증별 필라테스」 · 안전 선별(Triage) 프로토콜. 본 자료는 의학적 진단·처방을 대체하지 않습니다.</p>
+</section>
+
+<script>
+  document.querySelectorAll('.regbtn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var r = btn.getAttribute('data-r');
+      document.querySelectorAll('.region-panel').forEach(function(p){ p.classList.add('hidden'); });
+      document.getElementById(r).classList.remove('hidden');
+      document.querySelectorAll('.regbtn').forEach(function(b){
+        b.className = 'regbtn px-3 py-2 rounded-lg text-sm font-semibold bg-white border border-slate-200 text-slate-600';
+      });
+      btn.className = 'regbtn px-3 py-2 rounded-lg text-sm font-semibold bg-teal-600 text-white';
+    });
+  });
+</script>
+</body>
+</html>
